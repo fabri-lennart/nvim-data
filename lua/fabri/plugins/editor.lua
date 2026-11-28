@@ -52,12 +52,12 @@ return {
 				return { noremap = true, silent = true, desc = desc }
 			end
 
-			map("n", "<leader>ff", "<cmd>Telescope find_files<cr>", o("Buscar archivos"))
-			map("n", "<leader>fg", "<cmd>Telescope live_grep<cr>", o("Buscar texto (grep)"))
-			map("n", "<leader>fb", "<cmd>Telescope buffers<cr>", o("Buscar buffers"))
-			map("n", "<leader>fh", "<cmd>Telescope help_tags<cr>", o("Buscar en la ayuda"))
-			map("n", "<leader>fr", "<cmd>Telescope oldfiles<cr>", o("Archivos recientes"))
-			map("n", "<leader>fc", "<cmd>Telescope grep_string<cr>", o("Buscar palabra bajo cursor"))
+			map("n", "<leader>ff", "<cmd>Telescope find_files<cr>", o("Find files"))
+			map("n", "<leader>fg", "<cmd>Telescope live_grep<cr>", o("Search text in files"))
+			map("n", "<leader>fb", "<cmd>Telescope buffers<cr>", o("Find open buffers"))
+			map("n", "<leader>fh", "<cmd>Telescope help_tags<cr>", o("Search help pages"))
+			map("n", "<leader>fr", "<cmd>Telescope oldfiles<cr>", o("Recent files"))
+			map("n", "<leader>fc", "<cmd>Telescope grep_string<cr>", o("Search word under cursor"))
 		end,
 	},
 
@@ -159,7 +159,7 @@ return {
 				"n",
 				"<leader>ft",
 				"<cmd>TodoTelescope<cr>",
-				{ noremap = true, silent = true, desc = "Buscar TODOs" }
+				{ noremap = true, silent = true, desc = "Find TODO comments" }
 			)
 		end,
 	},

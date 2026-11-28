@@ -72,13 +72,13 @@ local function molten_eval_cell()
 	local nxt = vim.fn.search(CELL, "nW")
 	local bot = (nxt == 0) and vim.fn.line("$") or (nxt - 1)
 	if bot < top then
-		vim.notify("La celda está vacía.", vim.log.levels.WARN)
+		vim.notify("The cell is empty.", vim.log.levels.WARN)
 		return
 	end
 	-- 1-indexado e inclusivo; sin arg de kernel usa el kernel actual ('%k').
 	local ok = pcall(vim.fn.MoltenEvaluateRange, top, bot)
 	if not ok then
-		vim.notify("¿Arrancaste el kernel? Probá <leader>ji.", vim.log.levels.WARN)
+		vim.notify("Start the kernel with <leader>ji first.", vim.log.levels.WARN)
 	end
 end
 
@@ -118,7 +118,7 @@ local function molten_eval_all_cells()
 	end
 
 	if #markers == 0 then
-		vim.notify("No encontré celdas «# %%» en este archivo.", vim.log.levels.WARN)
+		vim.notify("No # %% cells found in this file.", vim.log.levels.WARN)
 		return
 	end
 
@@ -135,7 +135,7 @@ local function molten_eval_all_cells()
 			end
 		end
 	end
-	vim.notify(("▶▶ Enviadas %d celdas de código al kernel."):format(count), vim.log.levels.INFO)
+	vim.notify(("Sent %d code cells to the kernel."):format(count), vim.log.levels.INFO)
 end
 
 -- ─────────────────────────────────────────────────────────────────────
@@ -217,9 +217,9 @@ local function molten_toggle_figure_autosave()
 		"            _p = _os.path.join(_bi._molten_dir, '%s_%03d.png' % (_bi._molten_stem, _bi._molten_n))",
 		"            try:",
 		"                _fig.savefig(_p, dpi=150, bbox_inches='tight')",
-		"                print('🖼  guardada ->', _p)",
+		"                print('Image saved ->', _p)",
 		"            except Exception as _e:",
-		"                print('no pude guardar la figura:', _e)",
+		"                print('Could not save figure:', _e)",
 		-- Cerramos todo: replica el close_figures=True que anulamos y evita que
 		-- la próxima celda re-muestre las figuras viejas (doble render).
 		"        _plt.close('all')",
@@ -228,16 +228,16 @@ local function molten_toggle_figure_autosave()
 		"    get_ipython().events.register('post_execute', _molten_autosave)",
 		"    _bi._molten_autosave = _molten_autosave",
 		"    _bi._molten_patched = True",
-		"    print('✓ AUTOGUARDADO de figuras ACTIVADO ->', _bi._molten_dir)",
+		"    print('Figure autosave enabled ->', _bi._molten_dir)",
 		"else:",
 		-- Ya parcheado: solo actualizamos destino/prefijo (p.ej. cambiaste de
 		-- notebook sin reiniciar el kernel).
-		"    print('✓ Autoguardado ya activo. Carpeta ->', _bi._molten_dir)",
+		"    print('Figure autosave already enabled. Folder ->', _bi._molten_dir)",
 	}
 	if molten_run_block(code) then
-		vim.notify("Autoguardado de figuras → " .. dir, vim.log.levels.INFO)
+		vim.notify("Saving figures to " .. dir, vim.log.levels.INFO)
 	else
-		vim.notify("¿Arrancaste el kernel? Probá <leader>ji primero.", vim.log.levels.WARN)
+		vim.notify("Start the kernel with <leader>ji first.", vim.log.levels.WARN)
 	end
 end
 
@@ -255,12 +255,12 @@ local function jupyter_new_notebook()
 	-- 1) Kernels disponibles.
 	local out = vim.fn.system({ "jupyter", "kernelspec", "list", "--json" })
 	if vim.v.shell_error ~= 0 then
-		vim.notify("No pude listar kernels. ¿Está jupyter instalado?  pip install jupyter", vim.log.levels.ERROR)
+		vim.notify("Could not list kernels. Is Jupyter installed? Run: pip install jupyter", vim.log.levels.ERROR)
 		return
 	end
 	local ok, data = pcall(vim.json.decode, out)
 	if not ok or type(data) ~= "table" or type(data.kernelspecs) ~= "table" then
-		vim.notify("No pude leer la lista de kernels de jupyter.", vim.log.levels.ERROR)
+		vim.notify("Could not read the Jupyter kernel list.", vim.log.levels.ERROR)
 		return
 	end
 
@@ -274,7 +274,7 @@ local function jupyter_new_notebook()
 		})
 	end
 	if #kernels == 0 then
-		vim.notify("No hay kernels instalados. Probá:  python -m ipykernel install --user", vim.log.levels.ERROR)
+		vim.notify("No kernels installed. Run: python -m ipykernel install --user", vim.log.levels.ERROR)
 		return
 	end
 	table.sort(kernels, function(a, b)
@@ -283,7 +283,7 @@ local function jupyter_new_notebook()
 
 	-- 2) Elegir kernel.
 	vim.ui.select(kernels, {
-		prompt = "Kernel para el nuevo notebook:",
+		prompt = "Kernel for the new notebook:",
 		format_item = function(k)
 			return string.format("%s  (%s)", k.display, k.name)
 		end,
@@ -292,7 +292,7 @@ local function jupyter_new_notebook()
 			return -- cancelado
 		end
 		-- 3) Nombre del archivo.
-		vim.ui.input({ prompt = "Nombre del notebook: ", default = "nuevo.ipynb" }, function(fname)
+		vim.ui.input({ prompt = "Notebook filename: ", default = "new.ipynb" }, function(fname)
 			if not fname or fname == "" then
 				return
 			end
@@ -300,7 +300,7 @@ local function jupyter_new_notebook()
 				fname = fname .. ".ipynb"
 			end
 			if vim.fn.filereadable(fname) == 1 then
-				vim.notify("Ya existe: " .. fname, vim.log.levels.WARN)
+				vim.notify("Already exists: " .. fname, vim.log.levels.WARN)
 				return
 			end
 
@@ -329,7 +329,7 @@ local function jupyter_new_notebook()
 
 			local f = io.open(fname, "w")
 			if not f then
-				vim.notify("No pude crear el archivo: " .. fname, vim.log.levels.ERROR)
+				vim.notify("Could not create file: " .. fname, vim.log.levels.ERROR)
 				return
 			end
 			f:write(vim.json.encode(nb))
@@ -337,7 +337,7 @@ local function jupyter_new_notebook()
 
 			-- 5) Abrirlo: jupytext toma el control y lo muestra con celdas "# %%".
 			vim.cmd.edit(vim.fn.fnameescape(fname))
-			vim.notify(string.format("Notebook creado con kernel «%s».", kernel.display))
+			vim.notify(string.format("Notebook created with kernel %s.", kernel.display))
 		end)
 	end)
 end
@@ -395,7 +395,7 @@ local function molten_init_default()
 	if nb_kernel_exists() then
 		vim.cmd("MoltenInit " .. NB_KERNEL_NAME)
 	else
-		vim.notify("No existe el kernel «notebooks» todavía. Crealo con <leader>jV.", vim.log.levels.WARN)
+		vim.notify("The notebooks kernel is missing. Create it with <leader>jV.", vim.log.levels.WARN)
 		vim.cmd("MoltenInit") -- menú normal como fallback
 	end
 end
@@ -416,7 +416,7 @@ local function notebook_venv_setup()
 			"--name " .. shq(NB_KERNEL_NAME),
 			"--display-name " .. shq(NB_KERNEL_DISPLAY),
 		}, " ")
-		vim.notify("venv de notebooks ya existe → re-asegurando kernel…", vim.log.levels.INFO)
+		vim.notify("Shared notebook environment exists; registering its kernel again...", vim.log.levels.INFO)
 	else
 		local pkgs = {}
 		for _, p in ipairs(NB_PACKAGES) do
@@ -433,7 +433,7 @@ local function notebook_venv_setup()
 				.. shq(NB_KERNEL_DISPLAY),
 		}, " && ")
 		vim.notify(
-			"Creando venv de notebooks en " .. NB_VENV_DIR .. "\n(instalando stack de datos; puede tardar 1-2 min)…",
+			"Creating notebook environment in " .. NB_VENV_DIR .. "\n(installing data packages; this may take 1-2 minutes)...",
 			vim.log.levels.INFO
 		)
 	end
@@ -454,9 +454,9 @@ local function notebook_venv_setup()
 			vim.schedule(function()
 				if code == 0 then
 					vim.notify(
-						"✓ venv de notebooks listo. Kernel «"
+						"Notebook environment is ready. Kernel "
 							.. NB_KERNEL_DISPLAY
-							.. "» registrado.\nArrancalo con <leader>ji (lo toma por defecto).",
+							.. " registered.\nStart it with <leader>ji.",
 						vim.log.levels.INFO
 					)
 				else
@@ -465,7 +465,7 @@ local function notebook_venv_setup()
 					end, errbuf)
 					local tail = table.concat(lines, "\n")
 					vim.notify(
-						"✗ Falló el setup del venv (code " .. code .. "):\n" .. tail:sub(-900),
+						"Environment setup failed (code " .. code .. "):\n" .. tail:sub(-900),
 						vim.log.levels.ERROR
 					)
 				end
@@ -500,7 +500,7 @@ local function pip_install_async(py, input, label)
 	end
 	local cmd = shq(py) .. " -m pip install " .. table.concat(pkgs, " ")
 
-	vim.notify(("Instalando en %s: %s …"):format(label, input), vim.log.levels.INFO)
+	vim.notify(("Installing in %s: %s..."):format(label, input), vim.log.levels.INFO)
 
 	local errbuf = {}
 	vim.fn.jobstart({ "sh", "-c", cmd }, {
@@ -518,7 +518,7 @@ local function pip_install_async(py, input, label)
 			vim.schedule(function()
 				if code == 0 then
 					vim.notify(
-						("✓ Instalado en %s: %s\n(reiniciá el kernel con <leader>jk si ya estaba abierto)"):format(
+						("Installed in %s: %s\n(Restart the kernel with <leader>jk if it is already running)"):format(
 							label,
 							input
 						),
@@ -529,7 +529,7 @@ local function pip_install_async(py, input, label)
 						return l ~= ""
 					end, errbuf)
 					vim.notify(
-						"✗ Falló pip (code " .. code .. "):\n" .. table.concat(lines, "\n"):sub(-900),
+						"pip failed (code " .. code .. "):\n" .. table.concat(lines, "\n"):sub(-900),
 						vim.log.levels.ERROR
 					)
 				end
@@ -542,15 +542,15 @@ end
 local function notebook_venv_install()
 	local py = NB_VENV_DIR .. "/bin/python"
 	if vim.fn.executable(py) ~= 1 then
-		vim.notify("Todavía no existe el venv GENERAL de notebooks. Crealo primero con <leader>jV.", vim.log.levels.WARN)
+		vim.notify("The shared notebook environment is missing. Create it with <leader>jV first.", vim.log.levels.WARN)
 		return
 	end
 
-	vim.ui.input({ prompt = "pip install → venv GENERAL (~/.venvs/notebooks): " }, function(input)
+	vim.ui.input({ prompt = "Install package in shared notebook environment: " }, function(input)
 		if not input or vim.trim(input) == "" then
 			return -- cancelado / vacío
 		end
-		pip_install_async(py, input, "venv GENERAL (~/.venvs/notebooks)")
+		pip_install_async(py, input, "shared notebook environment")
 	end)
 end
 
@@ -584,11 +584,11 @@ local function project_venv_install()
 	local py, venv = find_project_venv_python()
 	if py then
 		local short = vim.fn.fnamemodify(venv, ":~:.")
-		vim.ui.input({ prompt = ("pip install → proyecto (%s): "):format(short) }, function(input)
+		vim.ui.input({ prompt = ("Install package in project environment (%s): "):format(short) }, function(input)
 			if not input or vim.trim(input) == "" then
 				return
 			end
-			pip_install_async(py, input, "proyecto (" .. short .. ")")
+			pip_install_async(py, input, "project (" .. short .. ")")
 		end)
 		return
 	end
@@ -596,8 +596,8 @@ local function project_venv_install()
 	-- No hay venv de proyecto: ofrecer crearlo en la raíz (cwd).
 	local target = vim.fn.getcwd() .. "/.venv"
 	local short = vim.fn.fnamemodify(target, ":~:.")
-	vim.ui.select({ "Sí, crear " .. short, "No, cancelar" }, {
-		prompt = "No encontré venv de proyecto (.venv/venv). ¿Creo uno?",
+	vim.ui.select({ "Yes, create " .. short, "No, cancel" }, {
+		prompt = "No project environment found (.venv/venv). Create one?",
 	}, function(choice)
 		if not choice or choice:match("^No") then
 			return
@@ -607,7 +607,7 @@ local function project_venv_install()
 			"python3 -m venv " .. shq(target),
 			shq(newpy) .. " -m pip install --upgrade pip ipykernel",
 		}, " && ")
-		vim.notify("Creando venv del proyecto en " .. short .. " …", vim.log.levels.INFO)
+		vim.notify("Creating project environment in " .. short .. " …", vim.log.levels.INFO)
 
 		local errbuf = {}
 		vim.fn.jobstart({ "sh", "-c", cmd }, {
@@ -625,7 +625,7 @@ local function project_venv_install()
 				vim.schedule(function()
 					if code == 0 then
 						vim.notify(
-							"✓ venv del proyecto creado en " .. short .. "\nVolvé a pulsar <leader>jI para instalar librerías ahí.",
+							"Project environment created in " .. short .. "\nPress <leader>jI again to install packages there.",
 							vim.log.levels.INFO
 						)
 					else
@@ -633,7 +633,7 @@ local function project_venv_install()
 							return l ~= ""
 						end, errbuf)
 						vim.notify(
-							"✗ Falló crear el venv (code " .. code .. "):\n" .. table.concat(lines, "\n"):sub(-900),
+							"Could not create environment (code " .. code .. "):\n" .. table.concat(lines, "\n"):sub(-900),
 							vim.log.levels.ERROR
 						)
 					end
@@ -682,8 +682,8 @@ return {
 		keys = {
 			{ "<leader>bt", "<cmd>DBUIToggle<cr>", desc = "DB: toggle UI" },
 			{ "<leader>bf", "<cmd>DBUIFindBuffer<cr>", desc = "DB: find buffer" },
-			{ "<leader>br", "<cmd>DBUIRenameBuffer<cr>", desc = "DB: renombrar buffer" },
-			{ "<leader>bl", "<cmd>DBUILastQueryInfo<cr>", desc = "DB: última query" },
+			{ "<leader>br", "<cmd>DBUIRenameBuffer<cr>", desc = "Database: rename query buffer" },
+			{ "<leader>bl", "<cmd>DBUILastQueryInfo<cr>", desc = "Database: last query information" },
 		},
 	},
 
@@ -699,12 +699,12 @@ return {
 			kulala_keymaps_prefix = "",
 		},
 		keys = {
-			{ "<leader>Rs", "<cmd>lua require('kulala').run()<cr>", ft = { "http", "rest" }, desc = "Kulala: enviar request" },
-			{ "<leader>Ra", "<cmd>lua require('kulala').run_all()<cr>", ft = { "http", "rest" }, desc = "Kulala: enviar todas" },
+			{ "<leader>Rs", "<cmd>lua require('kulala').run()<cr>", ft = { "http", "rest" }, desc = "HTTP: send request" },
+			{ "<leader>Ra", "<cmd>lua require('kulala').run_all()<cr>", ft = { "http", "rest" }, desc = "HTTP: send all requests" },
 			{ "<leader>Rb", "<cmd>lua require('kulala').scratchpad()<cr>", desc = "Kulala: scratchpad" },
-			{ "<leader>Rc", "<cmd>lua require('kulala').copy()<cr>", ft = { "http", "rest" }, desc = "Kulala: copiar como cURL" },
-			{ "<leader>RC", "<cmd>lua require('kulala').from_curl()<cr>", ft = { "http", "rest" }, desc = "Kulala: pegar desde cURL" },
-			{ "<leader>Re", "<cmd>lua require('kulala').set_selected_env()<cr>", ft = { "http", "rest" }, desc = "Kulala: elegir entorno" },
+			{ "<leader>Rc", "<cmd>lua require('kulala').copy()<cr>", ft = { "http", "rest" }, desc = "HTTP: copy as cURL" },
+			{ "<leader>RC", "<cmd>lua require('kulala').from_curl()<cr>", ft = { "http", "rest" }, desc = "HTTP: import from cURL" },
+			{ "<leader>Re", "<cmd>lua require('kulala').set_selected_env()<cr>", ft = { "http", "rest" }, desc = "HTTP: choose environment" },
 		},
 	},
 
@@ -726,9 +726,9 @@ return {
 			})
 
 			local map = vim.keymap.set
-			map("n", "<leader>mr", dbt.run, { desc = "dbt: run modelo abierto" })
-			map("n", "<leader>mR", dbt.run_all, { desc = "dbt: run proyecto" })
-			map("n", "<leader>mt", dbt.test, { desc = "dbt: test modelo abierto" })
+			map("n", "<leader>mr", dbt.run, { desc = "dbt: run current model" })
+			map("n", "<leader>mR", dbt.run_all, { desc = "dbt: run all models" })
+			map("n", "<leader>mt", dbt.test, { desc = "dbt: test current model" })
 
 			require("telescope").load_extension("dbtpal")
 		end,
@@ -782,7 +782,7 @@ return {
 				enable(buf)
 			end
 		end,
-		keys = { { "<leader>cs", "<cmd>CsvViewToggle<cr>", desc = "CSV: vista en tabla" } },
+		keys = { { "<leader>cs", "<cmd>CsvViewToggle<cr>", desc = "CSV: toggle table view" } },
 	},
 
 	-- =====================
@@ -892,24 +892,24 @@ return {
 			-- crea un .ipynb nuevo eligiendo kernel → queda bien formado.
 			-- Nota: <leader>jn (minúscula) es "celda siguiente", por eso "jN".
 			vim.keymap.set("n", "<leader>jN", jupyter_new_notebook, {
-				desc = "Jupyter: NUEVO notebook (.ipynb) + elegir kernel",
+				desc = "Jupyter: create notebook and choose kernel",
 			})
 
 			-- Atajo global para crear/asegurar el venv "tradicional" de
 			-- notebooks (~/.venvs/notebooks) + su kernel. Disponible en
 			-- cualquier buffer (no depende de que molten esté cargado).
 			vim.keymap.set("n", "<leader>jV", notebook_venv_setup, {
-				desc = "Jupyter: crear/asegurar venv de notebooks + kernel",
+				desc = "Jupyter: create shared environment and kernel",
 			})
 
 			-- Instalar librerías al vuelo — DOS destinos diferenciados:
 			--   jP → venv GENERAL (~/.venvs/notebooks), el compartido.
 			--   jI → venv del PROYECTO (.venv/venv local, o lo crea).
 			vim.keymap.set("n", "<leader>jP", notebook_venv_install, {
-				desc = "Jupyter: pip install en venv GENERAL (~/.venvs/notebooks)",
+				desc = "Jupyter: install package in shared environment",
 			})
 			vim.keymap.set("n", "<leader>jI", project_venv_install, {
-				desc = "Jupyter: pip install en venv del PROYECTO (.venv local)",
+				desc = "Jupyter: install package in project environment",
 			})
 		end,
 	},
@@ -957,27 +957,27 @@ return {
 		end,
 		keys = {
 			-- Kernel
-			{ "<leader>ji", molten_init_default, desc = "Molten: iniciar kernel (venv notebooks por defecto)" },
-			{ "<leader>jk", "<cmd>MoltenRestart!<cr>", desc = "Molten: reiniciar kernel" },
-			{ "<leader>jx", "<cmd>MoltenInterrupt<cr>", desc = "Molten: interrumpir ejecución" },
+			{ "<leader>ji", molten_init_default, desc = "Jupyter: start notebook kernel" },
+			{ "<leader>jk", "<cmd>MoltenRestart!<cr>", desc = "Jupyter: restart kernel" },
+			{ "<leader>jx", "<cmd>MoltenInterrupt<cr>", desc = "Jupyter: interrupt execution" },
 			-- Ejecutar
-			{ "<leader>jc", molten_eval_cell, ft = "python", desc = "Molten: ▶ ejecutar CELDA (# %%)" },
-			{ "<leader>jl", "<cmd>MoltenEvaluateLine<cr>", desc = "Molten: ejecutar línea" },
-			{ "<leader>je", "<cmd>MoltenEvaluateOperator<cr>", desc = "Molten: ejecutar (motion, ej. jeip)" },
-			{ "<leader>jv", ":<C-u>MoltenEvaluateVisual<cr>gv", mode = "v", desc = "Molten: ejecutar selección" },
-			{ "<leader>jr", "<cmd>MoltenReevaluateCell<cr>", desc = "Molten: reevaluar celda actual" },
-			{ "<leader>ja", molten_eval_all_cells, ft = "python", desc = "Molten: ▶▶ ejecutar TODAS las celdas (de cero)" },
-			{ "<leader>jA", "<cmd>MoltenReevaluateAll<cr>", desc = "Molten: reevaluar solo las celdas YA ejecutadas" },
+			{ "<leader>jc", molten_eval_cell, ft = "python", desc = "Jupyter: run current cell (# %%)" },
+			{ "<leader>jl", "<cmd>MoltenEvaluateLine<cr>", desc = "Jupyter: run current line" },
+			{ "<leader>je", "<cmd>MoltenEvaluateOperator<cr>", desc = "Jupyter: run motion selection" },
+			{ "<leader>jv", ":<C-u>MoltenEvaluateVisual<cr>gv", mode = "v", desc = "Jupyter: run visual selection" },
+			{ "<leader>jr", "<cmd>MoltenReevaluateCell<cr>", desc = "Jupyter: rerun current cell" },
+			{ "<leader>ja", molten_eval_all_cells, ft = "python", desc = "Jupyter: run all cells from the start" },
+			{ "<leader>jA", "<cmd>MoltenReevaluateAll<cr>", desc = "Jupyter: rerun executed cells" },
 			-- Navegar entre celdas
-			{ "<leader>jn", molten_next_cell, ft = "python", desc = "Molten: celda siguiente" },
-			{ "<leader>jp", molten_prev_cell, ft = "python", desc = "Molten: celda anterior" },
-			{ "<leader>jb", molten_insert_cell, ft = "python", desc = "Molten: insertar bloque de celda (# %%)" },
+			{ "<leader>jn", molten_next_cell, ft = "python", desc = "Jupyter: next cell" },
+			{ "<leader>jp", molten_prev_cell, ft = "python", desc = "Jupyter: previous cell" },
+			{ "<leader>jb", molten_insert_cell, ft = "python", desc = "Jupyter: insert cell marker (# %%)" },
 			-- Salida (aquí se ven los plots)
-			{ "<leader>jo", "<cmd>MoltenShowOutput<cr>", desc = "Molten: mostrar salida (plots aquí)" },
-			{ "<leader>jh", "<cmd>MoltenHideOutput<cr>", desc = "Molten: ocultar salida" },
-			{ "<leader>jd", "<cmd>MoltenDelete<cr>", desc = "Molten: borrar salida de la celda" },
+			{ "<leader>jo", "<cmd>MoltenShowOutput<cr>", desc = "Jupyter: show output and plots" },
+			{ "<leader>jh", "<cmd>MoltenHideOutput<cr>", desc = "Jupyter: hide output" },
+			{ "<leader>jd", "<cmd>MoltenDelete<cr>", desc = "Jupyter: delete cell output" },
 			-- Red de seguridad: guardar cada figura también como .png junto al notebook
-			{ "<leader>jF", molten_toggle_figure_autosave, ft = "python", desc = "Molten: guardar figuras a disco (autosave junto al notebook)" },
+			{ "<leader>jF", molten_toggle_figure_autosave, ft = "python", desc = "Jupyter: save figures beside notebook" },
 		},
 	},
 }

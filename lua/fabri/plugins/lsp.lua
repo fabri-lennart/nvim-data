@@ -21,7 +21,7 @@ return {
 				},
 			})
 
-			vim.keymap.set("n", "<leader>lm", "<cmd>Mason<cr>", { noremap = true, silent = true, desc = "Abrir Mason" })
+			vim.keymap.set("n", "<leader>lm", "<cmd>Mason<cr>", { noremap = true, silent = true, desc = "Open Mason package manager" })
 		end,
 	},
 
@@ -51,17 +51,17 @@ return {
 						return { noremap = true, silent = true, buffer = args.buf, desc = desc }
 					end
 
-					map("n", "gd", vim.lsp.buf.definition, o("Ir a definición"))
-					map("n", "gr", vim.lsp.buf.references, o("Ver referencias"))
-					map("n", "K", vim.lsp.buf.hover, o("Documentación (hover)"))
-					map("n", "<leader>lr", vim.lsp.buf.rename, o("Renombrar símbolo"))
+					map("n", "gd", vim.lsp.buf.definition, o("Go to definition"))
+					map("n", "gr", vim.lsp.buf.references, o("Find references"))
+					map("n", "K", vim.lsp.buf.hover, o("Show documentation"))
+					map("n", "<leader>lr", vim.lsp.buf.rename, o("Rename symbol"))
 					map("n", "<leader>la", vim.lsp.buf.code_action, o("Code action"))
-					map("n", "<leader>ld", vim.diagnostic.open_float, o("Ver diagnóstico"))
-					map("n", "[d", vim.diagnostic.goto_prev, o("Diagnóstico anterior"))
-					map("n", "]d", vim.diagnostic.goto_next, o("Diagnóstico siguiente"))
+					map("n", "<leader>ld", vim.diagnostic.open_float, o("Show diagnostic"))
+					map("n", "[d", vim.diagnostic.goto_prev, o("Previous diagnostic"))
+					map("n", "]d", vim.diagnostic.goto_next, o("Next diagnostic"))
 					map("n", "<leader>lf", function()
 						vim.lsp.buf.format({ async = true })
-					end, o("Formatear (LSP)"))
+					end, o("Format with language server"))
 				end,
 			})
 
@@ -283,7 +283,7 @@ return {
 
 			vim.keymap.set({ "n", "v" }, "<leader>cf", function()
 				require("conform").format({ async = true, lsp_fallback = true })
-			end, { noremap = true, silent = true, desc = "Formatear archivo" })
+			end, { noremap = true, silent = true, desc = "Format current file" })
 		end,
 	},
 }

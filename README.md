@@ -28,9 +28,10 @@ No distributions, no abstractions — just Lua.
 ## Theme and data validation
 
 - Gruvbox Dark is the default theme. Use `<leader>uk` to toggle Kanagawa/Gruvbox or `<leader>uc` to select a theme.
+- Press F1 or Space h (or run `:KeymapHelp`) for a searchable list of keyboard shortcuts. Type a key or action to filter; Enter runs the selected shortcut; Esc closes the list. The list includes mappings active for the current file.
 - JSON and YAML use language-server schema validation. CSV/TSV opens as an aligned table automatically; Space c s toggles that view without changing the file. The header stays visible while scrolling.
 - Ctrl+h/j/k/l moves left/down/up/right between editor windows, including the CSV, Avante sidebar, and a horizontal terminal. From a terminal, press Esc to enter normal mode if a shortcut is intercepted; `i` returns to typing. Space t h opens a horizontal terminal; Space t t opens a floating one.
-- Space u t or `:ToggleTransparency` toggles the editor background. The floating terminal uses a light transparent blend (`winblend = 12` in `lua/fabri/plugins/terminal.lua`). The terminal app controls whether the desktop itself shows through.
+- Transparent backgrounds are on by default. Space u t or `:ToggleTransparency` toggles them. ToggleTerm shading is disabled so horizontal terminal panes also remain transparent; the floating terminal uses `winblend = 35`. Windows Terminal controls desktop opacity; on this machine Nushell inherits the shared 53% setting. Restart Neovim after editing these settings.
 - In a SQL buffer, `<leader>Gv` runs a BigQuery dry run to validate the query without executing it.
 - `<leader>Gp` lists Google Cloud projects; `<leader>Gc` shows the active CLI configuration.
 
@@ -49,12 +50,9 @@ No distributions, no abstractions — just Lua.
 - Go files use tabs and `goimports` on save. JavaScript, TypeScript, HTML, and CSS use Prettier on save.
 
 ### Notebooks / Jupyter (Molten)
-- Kernel:   `pip install pynvim jupyter_client ipykernel jupytext`
-- Plots inline (ImageMagick, backend Kitty vía Ghostty):
-  `sudo apt install imagemagick`
-- Dentro de Neovim, una vez: `:UpdateRemotePlugins` y reiniciar.
 
-**Flujo:** abre un `.py` (celdas `# %%`) o un `.ipynb` →
-`<leader>ji` arranca el kernel → cursor en una celda → `<leader>jc` la ejecuta.
-El texto sale como *virt-text* debajo de la celda; los plots con `<leader>jo`.
-Todos los atajos están documentados en which-key bajo `<leader>j`.
+- Install the Python kernel packages: `pip install pynvim jupyter_client ipykernel jupytext`.
+- Run `:UpdateRemotePlugins` once, then restart Neovim.
+- Open a `.py` file with `# %%` cells or an `.ipynb`, start a kernel with Space j i, then run the current cell with Space j c.
+- Cell output appears in a floating window; Space j o reopens it. Plot rendering needs ImageMagick and a terminal that supports the configured image protocol.
+- Press F1 and search for `Jupyter` to see the remaining shortcuts.

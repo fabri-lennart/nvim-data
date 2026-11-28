@@ -28,10 +28,10 @@ return {
 					map("n", "<leader>gs", gs.stage_hunk, o("Stage hunk"))
 					map("n", "<leader>gr", gs.reset_hunk, o("Reset hunk"))
 					map("n", "<leader>gp", gs.preview_hunk, o("Preview hunk"))
-					map("n", "<leader>gb", gs.blame_line, o("Blame de la línea"))
-					map("n", "<leader>gD", gs.diffthis, o("Diff del archivo actual"))
-					map("n", "]g", gs.next_hunk, o("Hunk siguiente"))
-					map("n", "[g", gs.prev_hunk, o("Hunk anterior"))
+					map("n", "<leader>gb", gs.blame_line, o("Git: blame current line"))
+					map("n", "<leader>gD", gs.diffthis, o("Git: diff current file"))
+					map("n", "]g", gs.next_hunk, o("Git: next change"))
+					map("n", "[g", gs.prev_hunk, o("Git: previous change"))
 				end,
 			})
 		end,
@@ -45,7 +45,7 @@ return {
 		cmd = { "LazyGit", "LazyGitConfig", "LazyGitCurrentFile" },
 		dependencies = { "nvim-lua/plenary.nvim" },
 		keys = {
-			{ "<leader>gg", "<cmd>LazyGit<cr>", desc = "LazyGit (flotante)" },
+			{ "<leader>gg", "<cmd>LazyGit<cr>", desc = "Open LazyGit" },
 		},
 	},
 
@@ -56,10 +56,10 @@ return {
 		"sindrets/diffview.nvim",
 		cmd = { "DiffviewOpen", "DiffviewFileHistory" },
 		keys = {
-			{ "<leader>gd", "<cmd>DiffviewOpen<cr>", desc = "Diff de cambios" },
-			{ "<leader>gh", "<cmd>DiffviewFileHistory %<cr>", desc = "Historial del archivo" },
-			{ "<leader>gH", "<cmd>DiffviewFileHistory<cr>", desc = "Historial del repo" },
-			{ "<leader>gq", "<cmd>DiffviewClose<cr>", desc = "Cerrar diffview" },
+			{ "<leader>gd", "<cmd>DiffviewOpen<cr>", desc = "Git: open diff view" },
+			{ "<leader>gh", "<cmd>DiffviewFileHistory %<cr>", desc = "Git: file history" },
+			{ "<leader>gH", "<cmd>DiffviewFileHistory<cr>", desc = "Git: repository history" },
+			{ "<leader>gq", "<cmd>DiffviewClose<cr>", desc = "Git: close diff view" },
 		},
 		opts = {},
 	},
@@ -76,7 +76,7 @@ return {
 				function()
 					require("gitgraph").draw({}, { all = true, max_count = 5000 })
 				end,
-				desc = "Grafo de ramas",
+				desc = "Git: branch graph",
 			},
 		},
 		opts = {

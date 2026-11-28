@@ -25,11 +25,25 @@ map("n", "<C-l>", "<C-w>l", opts("Window: move right"))
 map("n", "<C-j>", "<C-w>j", opts("Window: move down"))
 map("n", "<C-k>", "<C-w>k", opts("Window: move up"))
 
+-- F1 opens a searchable list of the current buffer's shortcuts and global mappings.
+local function show_keymap_help()
+  require("telescope.builtin").keymaps({
+    show_plug = false,
+    modes = { "n", "i", "x", "t" },
+    layout_strategy = "vertical",
+    layout_config = { width = 0.95, height = 0.9 },
+  })
+end
+
+vim.api.nvim_create_user_command("KeymapHelp", show_keymap_help, { desc = "Search all keyboard shortcuts" })
+map("n", "<F1>", show_keymap_help, opts("Search all keyboard shortcuts"))
+map("n", "<leader>h", show_keymap_help, opts("Search all keyboard shortcuts"))
+
 -- Resize splits
-map("n", "<C-Up>", ":resize +2<CR>", opts("Window: taller"))
-map("n", "<C-Down>", ":resize -2<CR>", opts("Window: shorter"))
-map("n", "<C-Left>", ":vertical resize -2<CR>", opts("Window: narrower"))
-map("n", "<C-Right>", ":vertical resize +2<CR>", opts("Window: wider"))
+map("n", "<C-Up>", ":resize +2<CR>", opts("Window: increase height"))
+map("n", "<C-Down>", ":resize -2<CR>", opts("Window: decrease height"))
+map("n", "<C-Left>", ":vertical resize -2<CR>", opts("Window: decrease width"))
+map("n", "<C-Right>", ":vertical resize +2<CR>", opts("Window: increase width"))
 
 -- Create splits
 map("n", "<leader>sv", ":vsplit<CR>", opts("Split vertically"))

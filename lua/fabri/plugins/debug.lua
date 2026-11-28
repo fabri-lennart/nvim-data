@@ -15,25 +15,25 @@ return {
 			end
 
 			-- Main debug flow (F keys are standard across all IDEs)
-			map("n", "<F5>", dap.continue, d("Debug: continuar")) -- start / continue
+			map("n", "<F5>", dap.continue, d("Debug: start or continue")) -- start / continue
 			map("n", "<F10>", dap.step_over, d("Debug: step over")) -- step over
 			map("n", "<F11>", dap.step_into, d("Debug: step into")) -- step into
 			map("n", "<F12>", dap.step_out, d("Debug: step out")) -- step out
 
 			-- Debug controls under <leader>d
-			map("n", "<leader>dc", dap.continue, d("Continuar / iniciar"))
-			map("n", "<leader>di", dap.step_into, d("Step into (entrar)"))
-			map("n", "<leader>do", dap.step_over, d("Step over (siguiente línea)"))
-			map("n", "<leader>dO", dap.step_out, d("Step out (salir)"))
+			map("n", "<leader>dc", dap.continue, d("Start or continue debugging"))
+			map("n", "<leader>di", dap.step_into, d("Step into"))
+			map("n", "<leader>do", dap.step_over, d("Step over"))
+			map("n", "<leader>dO", dap.step_out, d("Step out"))
 			map("n", "<leader>dt", dap.toggle_breakpoint, d("Toggle breakpoint"))
 			map("n", "<leader>dB", function()
-				dap.set_breakpoint(vim.fn.input("Condición del breakpoint: "))
-			end, d("Breakpoint condicional"))
+				dap.set_breakpoint(vim.fn.input("Breakpoint condition: "))
+			end, d("Conditional breakpoint"))
 			map("n", "<leader>dP", function()
-				dap.set_breakpoint(nil, nil, vim.fn.input("Mensaje de log point: "))
+				dap.set_breakpoint(nil, nil, vim.fn.input("Log point message: "))
 			end, d("Log point"))
-			map("n", "<leader>dr", dap.repl.open, d("Abrir REPL / consola"))
-			map("n", "<leader>dx", dap.terminate, d("Terminar sesión"))
+			map("n", "<leader>dr", dap.repl.open, d("Open debug console"))
+			map("n", "<leader>dx", dap.terminate, d("Stop debugging"))
 
 			local dap = require("dap")
 			local adapter = vim.fn.stdpath("data") .. "/mason/packages/js-debug-adapter/js-debug/src/dapDebugServer.js"
@@ -131,7 +131,7 @@ return {
 				dapui.close()
 			end
 
-			vim.keymap.set("n", "<leader>du", dapui.toggle, { noremap = true, silent = true, desc = "Toggle panel de debug (UI)" })
+			vim.keymap.set("n", "<leader>du", dapui.toggle, { noremap = true, silent = true, desc = "Toggle debug panel" })
 		end,
 	},
 
@@ -151,7 +151,7 @@ return {
 
 			map("n", "<leader>dm", require("dap-python").test_method, { noremap = true, silent = true, desc = "Python: debug test method" })
 			map("n", "<leader>dC", require("dap-python").test_class, { noremap = true, silent = true, desc = "Python: debug test class" })
-			map("v", "<leader>ds", require("dap-python").debug_selection, { noremap = true, silent = true, desc = "Python: debug selección" })
+			map("v", "<leader>ds", require("dap-python").debug_selection, { noremap = true, silent = true, desc = "Python: debug selection" })
 		end,
 	},
 
@@ -208,7 +208,7 @@ return {
 			-- then hit <F5> to attach and start stepping through your Lua.
 			map("n", "<leader>dl", function()
 				require("osv").launch({ port = 8086 })
-			end, vim.tbl_extend("force", opts, { desc = "Lua: lanzar servidor de debug" }))
+			end, vim.tbl_extend("force", opts, { desc = "Lua: launch debug server" }))
 		end,
 	},
 }

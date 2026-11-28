@@ -24,7 +24,7 @@ M.themes = {
 M.default = "Gruvbox — dark"
 
 -- Estado de la transparencia (fondo del editor apagado para ver la terminal).
-M.transparent = false
+M.transparent = true
 
 -- Grupos de resaltado a los que les quitamos el fondo cuando la
 -- transparencia está ON. Los primeros planos (fg) se conservan intactos.
@@ -73,14 +73,14 @@ function M.set(scheme, bg)
 	end
 	local ok, err = pcall(vim.cmd.colorscheme, scheme)
 	if not ok then
-		vim.notify("No se pudo cargar el tema '" .. scheme .. "': " .. tostring(err), vim.log.levels.ERROR)
+		vim.notify("Could not load theme '" .. scheme .. "': " .. tostring(err), vim.log.levels.ERROR)
 	end
 end
 
 -- Selector interactivo de tema.
 function M.pick()
 	vim.ui.select(M.themes, {
-		prompt = "Elige un tema:",
+		prompt = "Choose a theme:",
 		format_item = function(t)
 			return t.label
 		end,
@@ -89,7 +89,7 @@ function M.pick()
 			return
 		end
 		M.set(choice.scheme, choice.bg)
-		vim.notify("Tema: " .. choice.label, vim.log.levels.INFO)
+		vim.notify("Theme: " .. choice.label, vim.log.levels.INFO)
 	end)
 end
 
@@ -112,30 +112,30 @@ function M.toggle_transparency()
 			vim.cmd.colorscheme(vim.g.colors_name)
 		end
 	end
-	vim.notify("Transparencia " .. (M.transparent and "ON" or "OFF"), vim.log.levels.INFO)
+	vim.notify("Transparency " .. (M.transparent and "ON" or "OFF"), vim.log.levels.INFO)
 end
 
 -- Registra comandos, keymaps y aplica el tema por defecto al arrancar.
 function M.setup()
-	vim.api.nvim_create_user_command("ThemeSelect", M.pick, { desc = "Elegir tema (colorscheme)" })
+	vim.api.nvim_create_user_command("ThemeSelect", M.pick, { desc = "Choose color theme" })
 	vim.api.nvim_create_user_command("ToggleTransparency", M.toggle_transparency, {
-		desc = "Toggle transparencia del fondo",
+		desc = "Toggle transparent background",
 	})
 
 	vim.keymap.set("n", "<leader>uc", M.pick, {
 		noremap = true,
 		silent = true,
-		desc = "Cambiar tema",
+		desc = "Choose color theme",
 	})
 	vim.keymap.set("n", "<leader>uk", M.toggle_kanagawa_gruvbox, {
 		noremap = true,
 		silent = true,
-		desc = "Alternar Kanagawa / Gruvbox",
+		desc = "Switch between Kanagawa and Gruvbox",
 	})
 	vim.keymap.set("n", "<leader>ut", M.toggle_transparency, {
 		noremap = true,
 		silent = true,
-		desc = "Toggle transparencia",
+		desc = "Toggle transparent background",
 	})
 
 	-- Aplica el tema por defecto.

@@ -19,8 +19,8 @@ return {
                 else
                     require("render-markdown").preview()
                 end
-            end, ft = "markdown", desc = "Markdown: abrir/cerrar vista renderizada" },
-            { "<leader>mT", "<cmd>RenderMarkdown toggle<cr>", ft = "markdown", desc = "Markdown: alternar renderizado" },
+            end, ft = "markdown", desc = "Markdown: open or close rendered preview" },
+            { "<leader>mT", "<cmd>RenderMarkdown toggle<cr>", ft = "markdown", desc = "Markdown: toggle inline rendering" },
         },
     },
 }

@@ -17,7 +17,7 @@ return {
 				end,
 				open_mapping = [[<c-\>]],
 				hide_numbers = true,
-				shade_terminals = true,
+				shade_terminals = false,
 				start_in_insert = true,
 				persist_size = true,
 				persist_mode = true,
@@ -27,7 +27,7 @@ return {
 					border = "curved",
 					width = function() return math.floor(vim.o.columns * 0.85) end,
 					height = function() return math.floor(vim.o.lines * 0.85) end,
-					winblend = 12,
+					winblend = 35,
 				},
 			})
 
@@ -46,10 +46,10 @@ return {
 			})
 
 			local map = vim.keymap.set
-			map("n", "<leader>tt", function() float_term:toggle() end, { desc = "Terminal flotante" })
-			map("n", "<leader>td", function() lazydocker:toggle() end, { desc = "LazyDocker (contenedores)" })
-			map("n", "<leader>th", "<cmd>ToggleTerm direction=horizontal<cr>", { desc = "Terminal horizontal" })
-			map("n", "<leader>tv", "<cmd>ToggleTerm direction=vertical<cr>", { desc = "Terminal vertical" })
+			map("n", "<leader>tt", function() float_term:toggle() end, { desc = "Floating terminal" })
+			map("n", "<leader>td", function() lazydocker:toggle() end, { desc = "LazyDocker (containers)" })
+			map("n", "<leader>th", "<cmd>ToggleTerm direction=horizontal<cr>", { desc = "Horizontal terminal" })
+			map("n", "<leader>tv", "<cmd>ToggleTerm direction=vertical<cr>", { desc = "Vertical terminal" })
 
 			-- Atajos cómodos dentro del modo terminal
 			local function set_terminal_keymaps()

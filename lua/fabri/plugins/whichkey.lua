@@ -19,7 +19,7 @@ return {
 			wk.add({
 				-- ---------- Grupos (prefijos <leader>) ----------
 				{ "<leader>f", group = "Find files and text", icon = "" },
-				{ "<leader>s", group = "Windows and splits", icon = "" },
+				{ "<leader>s", group = "Panels: Ctrl+h/j/k/l move; Ctrl+arrows resize", icon = "" },
 				{ "<leader>g", group = "Git and history", icon = "" },
 				{ "<leader>d", group = "Debugger", icon = "" },
 				{ "<leader>b", group = "Database", icon = "" },

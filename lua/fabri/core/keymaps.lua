@@ -49,6 +49,15 @@ map("n", "<C-Right>", ":vertical resize +2<CR>", opts("Window: increase width"))
 map("n", "<leader>sv", ":vsplit<CR>", opts("Split vertically"))
 map("n", "<leader>sh", ":split<CR>", opts("Split horizontally"))
 
+-- Discoverable window controls in the Space s menu.
+map("n", "<leader>sa", "<C-w>h", opts("Focus window left (Ctrl+h)"))
+map("n", "<leader>sd", "<C-w>l", opts("Focus window right (Ctrl+l)"))
+map("n", "<leader>sj", "<C-w>j", opts("Focus window below (Ctrl+j)"))
+map("n", "<leader>sk", "<C-w>k", opts("Focus window above (Ctrl+k)"))
+map("n", "<leader>s+", ":resize +2<CR>", opts("Make window taller (Ctrl+Up)"))
+map("n", "<leader>s-", ":resize -2<CR>", opts("Make window shorter (Ctrl+Down)"))
+map("n", "<leader>s<", ":vertical resize -2<CR>", opts("Make window narrower (Ctrl+Left)"))
+map("n", "<leader>s>", ":vertical resize +2<CR>", opts("Make window wider (Ctrl+Right)"))
 -- Move between buffers
 map("n", "<Tab>", ":bnext<CR>", opts("Next buffer"))
 map("n", "<S-Tab>", ":bprevious<CR>", opts("Previous buffer"))

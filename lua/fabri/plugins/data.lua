@@ -764,6 +764,24 @@ return {
 		ft = { "csv", "tsv" },
 		cmd = { "CsvViewEnable", "CsvViewDisable", "CsvViewToggle" },
 		opts = { view = { display_mode = "border" }, parser = { comments = { "#", "//" } } },
+		config = function(_, opts)
+			local csvview = require("csvview")
+			csvview.setup(opts)
+			local function enable(buf)
+				if vim.api.nvim_buf_is_valid(buf) and not vim.b[buf].fabri_csvview_auto_requested then
+					vim.b[buf].fabri_csvview_auto_requested = true
+					csvview.enable(buf)
+				end
+			end
+			vim.api.nvim_create_autocmd("FileType", {
+				pattern = { "csv", "tsv" },
+				callback = function(event) enable(event.buf) end,
+			})
+			local buf = vim.api.nvim_get_current_buf()
+			if vim.bo[buf].filetype == "csv" or vim.bo[buf].filetype == "tsv" then
+				enable(buf)
+			end
+		end,
 		keys = { { "<leader>cs", "<cmd>CsvViewToggle<cr>", desc = "CSV: vista en tabla" } },
 	},
 

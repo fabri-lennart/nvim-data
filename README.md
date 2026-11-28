@@ -28,7 +28,9 @@ No distributions, no abstractions — just Lua.
 ## Theme and data validation
 
 - Gruvbox Dark is the default theme. Use `<leader>uk` to toggle Kanagawa/Gruvbox or `<leader>uc` to select a theme.
-- JSON and YAML use language-server schema validation; CSV/TSV can be inspected with `<leader>cs`.
+- JSON and YAML use language-server schema validation. CSV/TSV opens as an aligned table automatically; Space c s toggles that view without changing the file. The header stays visible while scrolling.
+- Ctrl+h/j/k/l moves left/down/up/right between editor windows, including the CSV, Avante sidebar, and a horizontal terminal. From a terminal, press Esc to enter normal mode if a shortcut is intercepted; `i` returns to typing. Space t h opens a horizontal terminal; Space t t opens a floating one.
+- Space u t or `:ToggleTransparency` toggles the editor background. The floating terminal uses a light transparent blend (`winblend = 12` in `lua/fabri/plugins/terminal.lua`). The terminal app controls whether the desktop itself shows through.
 - In a SQL buffer, `<leader>Gv` runs a BigQuery dry run to validate the query without executing it.
 - `<leader>Gp` lists Google Cloud projects; `<leader>Gc` shows the active CLI configuration.
 
@@ -37,7 +39,7 @@ No distributions, no abstractions — just Lua.
 - Open a .md file to see rendered headings, lists, links, and code blocks in normal mode. Insert mode shows the Markdown syntax for editing.
 - Space m v opens or closes the rendered Markdown pane (also works from that pane); Space m T toggles inline rendering.
 - Space m p uses the existing browser preview.
-- Space a a opens Avante with Codex for the current file. :AvanteChat starts a chat. In the input, Ctrl+D closes the panel; in normal mode press q. Space a t toggles the panel from your code. The ACP adapter uses your Codex CLI ChatGPT login, so no API key belongs in this config. This is a separate chat from the desktop app.
+- Space a a opens Avante with Codex for the current file. :AvanteChat starts a chat. In the input, Ctrl+D closes the panel; in normal mode press q. Space a t toggles the panel from your code. Space a f focuses Avante; Tab cycles through its panes. Esc leaves insert mode before using Ctrl+h/j/k/l to reach another editor window. The ACP adapter uses your Codex CLI ChatGPT login, so no API key belongs in this config. This is a separate chat from the desktop app.
 
 ## Go and JavaScript debugging
 

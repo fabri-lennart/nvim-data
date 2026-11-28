@@ -21,7 +21,7 @@ M.themes = {
 }
 
 -- Tema por defecto al arrancar (debe coincidir con un `label` de arriba).
-M.default = "Kanagawa — wave"
+M.default = "Gruvbox — dark"
 
 -- Estado de la transparencia (fondo del editor apagado para ver la terminal).
 M.transparent = false

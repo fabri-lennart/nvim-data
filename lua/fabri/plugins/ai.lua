@@ -51,6 +51,11 @@ return {
                 },
             },
             behaviour = { auto_suggestions = false },
+            mappings = {
+                sidebar = {
+                    close_from_input = { normal = "q", insert = "<C-d>" },
+                },
+            },
         },
     },
 }

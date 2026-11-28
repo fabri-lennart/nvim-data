@@ -27,7 +27,7 @@ No distributions, no abstractions — just Lua.
 
 ## Theme and data validation
 
-- Kanagawa Wave is the default theme. Use `<leader>uk` to toggle Kanagawa/Gruvbox or `<leader>uc` to select a theme.
+- Gruvbox Dark is the default theme. Use `<leader>uk` to toggle Kanagawa/Gruvbox or `<leader>uc` to select a theme.
 - JSON and YAML use language-server schema validation; CSV/TSV can be inspected with `<leader>cs`.
 - In a SQL buffer, `<leader>Gv` runs a BigQuery dry run to validate the query without executing it.
 - `<leader>Gp` lists Google Cloud projects; `<leader>Gc` shows the active CLI configuration.
@@ -35,9 +35,9 @@ No distributions, no abstractions — just Lua.
 ## Markdown and Codex chat
 
 - Open a .md file to see rendered headings, lists, links, and code blocks in normal mode. Insert mode shows the Markdown syntax for editing.
-- Space m v opens a rendered Markdown pane beside the source; Space m T toggles inline rendering.
+- Space m v opens or closes the rendered Markdown pane (also works from that pane); Space m T toggles inline rendering.
 - Space m p uses the existing browser preview.
-- Space a a opens Avante with Codex for the current file. :AvanteChat starts a chat. The ACP adapter uses your Codex CLI ChatGPT login, so no API key belongs in this config. This is a separate chat from the desktop app.
+- Space a a opens Avante with Codex for the current file. :AvanteChat starts a chat. In the input, Ctrl+D closes the panel; in normal mode press q. Space a t toggles the panel from your code. The ACP adapter uses your Codex CLI ChatGPT login, so no API key belongs in this config. This is a separate chat from the desktop app.
 
 ## Go and JavaScript debugging
 

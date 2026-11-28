@@ -4,7 +4,6 @@ return {
 		priority = 1100,
 		config = function()
 			require("kanagawa").setup({ theme = "wave", background = { dark = "wave" } })
-			require("fabri.core.theme").setup()
 		end,
 	},
 
@@ -55,7 +54,8 @@ return {
 				transparent_mode = false,
 			})
 
-			-- Registra comandos/keymaps de temas y aplica el tema por defecto.
+			-- Registra comandos/keymaps y aplica Gruvbox despues de cargarlo.
+			require("fabri.core.theme").setup()
 		end,
 	},
 

@@ -13,7 +13,7 @@ No distributions, no abstractions — just Lua.
 - **Editor**: Neovim 0.11+
 - **Languages**: Go · JavaScript/TypeScript · HTML/CSS · Python · SQL · Terraform · Bash · YAML
 - **Database**: DuckDB · Snowflake · Postgres (via dadbod)
-- **AI**: Claude (via codecompanion)
+- **AI**: Codex chat (Avante + ACP); Supermaven for inline suggestions
 
 ## Requirements
 - Neovim 0.11+
@@ -21,6 +21,8 @@ No distributions, no abstractions — just Lua.
 - pip install black debugpy sqlfmt
 - Go: `go`, `gopls`, `dlv`, `goimports`
 - JavaScript/TypeScript: `node`, `typescript-language-server`, `prettier`, and Mason's `js-debug-adapter`
+- YAML: Mason installs yaml-language-server automatically; retry with :MasonInstall yaml-language-server if needed.
+- Codex chat: install the ACP adapter with npm install -g @agentclientprotocol/codex-acp; verify codex login status.
 - Google Cloud: Google Cloud CLI (`gcloud` and `bq`); run `gcloud init` to choose your project
 
 ## Theme and data validation
@@ -29,6 +31,13 @@ No distributions, no abstractions — just Lua.
 - JSON and YAML use language-server schema validation; CSV/TSV can be inspected with `<leader>cs`.
 - In a SQL buffer, `<leader>Gv` runs a BigQuery dry run to validate the query without executing it.
 - `<leader>Gp` lists Google Cloud projects; `<leader>Gc` shows the active CLI configuration.
+
+## Markdown and Codex chat
+
+- Open a .md file to see rendered headings, lists, links, and code blocks in normal mode. Insert mode shows the Markdown syntax for editing.
+- Space m v opens a rendered Markdown pane beside the source; Space m T toggles inline rendering.
+- Space m p uses the existing browser preview.
+- Space a a opens Avante with Codex for the current file. :AvanteChat starts a chat. The ACP adapter uses your Codex CLI ChatGPT login, so no API key belongs in this config. This is a separate chat from the desktop app.
 
 ## Go and JavaScript debugging
 

@@ -1,5 +1,12 @@
 # vim.opt  is what we use to setup options
 local opt = vim.opt
+-- Native Windows Neovim keeps cmd.exe flags even when launched from MSYS2 zsh.
+-- Match the command flags to zsh so embedded terminals do not receive /s /c.
+if vim.fn.has("win32") == 1 and vim.fn.executable("C:/msys64/usr/bin/zsh.exe") == 1 then
+  opt.shell = "C:/msys64/usr/bin/zsh.exe"
+  opt.shellcmdflag = "-c"
+  opt.shellxquote = ""
+end
 
 -- Line numbers
 opt.number = true

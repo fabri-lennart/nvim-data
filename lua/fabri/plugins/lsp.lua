@@ -102,7 +102,7 @@ return {
 					yaml = {
 						-- Usamos SchemaStore en vez del store interno de yamlls
 						schemaStore = { enable = false, url = "" },
-						schemas = vim.tbl_extend("force", schemastore.yaml.schemas(), {
+						schemas = vim.tbl_extend("force", schemastore.yaml.schemas({ ignore = { "dbt YAML files" } }), {
 							-- Kubernetes: "kubernetes" es una palabra especial de yamlls
 							-- que aplica el schema oficial de K8s a estos manifests
 							kubernetes = {
@@ -113,7 +113,7 @@ return {
 								"**/kubernetes/**/*.yaml",
 							},
 							-- dbt schema files
-							["https://raw.githubusercontent.com/dbt-labs/dbt-jsonschema/main/schemas/dbt_yml_files.json"] = {
+							["https://raw.githubusercontent.com/dbt-labs/dbt-jsonschema/main/schemas/latest/dbt_yml_files-latest.json"] = {
 								"schema.yml",
 								"schema.yaml",
 								"**/models/**/*.yml",

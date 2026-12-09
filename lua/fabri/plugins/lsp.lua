@@ -37,7 +37,7 @@ return {
 		},
 		config = function()
 				require("mason-lspconfig").setup({
-				ensure_installed = { "yamlls" },
+				ensure_installed = { "yamlls", "html" },
 				automatic_installation = false,
 			})
 

@@ -741,11 +741,8 @@ return {
 		"iamcco/markdown-preview.nvim",
 		cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
 		ft = { "markdown" },
-		build = function(plugin)
-			local result = vim.system({ "npm.cmd", "install" }, { cwd = plugin.dir .. "/app", text = true }):wait()
-			if result.code ~= 0 then
-				error(result.stderr or result.stdout or "npm install failed")
-			end
+		build = function()
+			vim.fn["mkdp#util#install"]()
 		end,
 		keys = {
 			{ "<leader>mp", "<cmd>MarkdownPreviewToggle<cr>", ft = "markdown", desc = "Markdown: toggle preview" },
@@ -819,7 +816,7 @@ return {
 	{
 		"3rd/image.nvim",
 		build = false,
-		ft = { "python", "markdown" },
+		ft = { "python" },
 		opts = {
 			backend = "kitty",
 			processor = "magick_cli",

@@ -1,10 +1,18 @@
 # vim.opt  is what we use to setup options
 local opt = vim.opt
--- Native Windows Neovim keeps cmd.exe flags even when launched from MSYS2 zsh.
--- Match the command flags to zsh so embedded terminals do not receive /s /c.
-if vim.fn.has("win32") == 1 and vim.fn.executable("C:/msys64/usr/bin/zsh.exe") == 1 then
-  opt.shell = "C:/msys64/usr/bin/zsh.exe"
-  opt.shellcmdflag = "-c"
+-- Shell para :!, :grep y las terminales embebidas: nushell.
+-- Sin esto, Neovim nativo de Windows usa cmd.exe con sus flags /s /c.
+-- --login hace falta para que nu cargue config.nu (alias, modo vi, prompt);
+-- sin ese flag arranca con la configuracion por defecto.
+-- shellredir y shellpipe van en sintaxis de nu: se redirige con "out+err>",
+-- no con el "2>&1" de los shells POSIX.
+local nu = "C:/Users/fabri/AppData/Local/Programs/nu/bin/nu.exe"
+if vim.fn.has("win32") == 1 and vim.fn.executable(nu) == 1 then
+  opt.shell = nu
+  opt.shellcmdflag = "--login --commands"
+  opt.shellredir = "out+err> %s"
+  opt.shellpipe = "| complete | update stderr { ansi strip } | tee { get stderr | save --force --raw %s } | into record"
+  opt.shellquote = ""
   opt.shellxquote = ""
 end
 

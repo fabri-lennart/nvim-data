@@ -16,7 +16,7 @@ return {
 					end
 				end,
 				open_mapping = [[<c-\>]],
-				shell = vim.fn.has("win32") == 1 and "C:/msys64/usr/bin/zsh.exe -i" or vim.o.shell,
+				shell = vim.o.shell,
 				hide_numbers = true,
 				shade_terminals = false,
 				start_in_insert = true,

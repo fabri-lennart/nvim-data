@@ -295,7 +295,13 @@ return {
 					json = { "prettier" },
 				},
 				format_on_save = {
-					timeout_ms = 500,
+					-- 500 ms no alcanzaba. Medido en esta máquina, por corrida:
+					-- prettier ~250 ms, ruff ~420 ms, sqlfmt 645-1050 ms (es
+					-- Python, y con el extra jinjafmt además levanta black).
+					-- El SQL de dbt fallaba siempre con "formatter timeout".
+					-- Esto es un tope, no una espera: si el formateador tarda
+					-- 250 ms, se guarda a los 250 ms.
+					timeout_ms = 3000,
 					lsp_fallback = true,
 				},
 			})

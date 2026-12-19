@@ -674,9 +674,21 @@ return {
 			vim.g.db_ui_winwidth = 40
 
 			-- Formatos de conexión soportados:
-			-- DuckDB:    duckdb:///path/to/file.db
+			-- DuckDB:    duckdb:///D:/ruta/al/archivo.duckdb
+			-- SQLite:    sqlite:///D:/ruta/al/archivo.db
 			-- Snowflake: snowflake://user:pass@account/db
 			-- Postgres:  postgresql://user:pass@host/db
+			--
+			-- OJO: dadbod NO entiende URLs JDBC. Toma como adapter todo lo que
+			-- hay antes del primer ":", así que "jdbc:sqlite:C:\..." lo manda a
+			-- buscar un adapter "jdbc" que no existe y revienta con
+			-- "E605: DB: no adapter for jdbc" al abrir la UI — no al conectar.
+			-- Una sola conexión mal guardada rompe :DBUIToggle entero.
+			-- Las conexiones viven en stdpath("data").."/db_ui/connections.json".
+			--
+			-- El adapter de DuckDB invoca el binario `duckdb` del PATH, así que
+			-- su versión debe poder leer el storage del archivo: una base escrita
+			-- por un duckdb de Python más nuevo no la abre un CLI viejo.
 		end,
 		-- keys los registra lazy y carga el plugin bajo demanda al pulsarlos
 		keys = {
@@ -817,6 +829,11 @@ return {
 		"3rd/image.nvim",
 		build = false,
 		ft = { "python" },
+		-- Solo Unix. En Windows el plugin pide el tamaño del terminal con
+		-- ioctl(TIOCGWINSZ) (utils/term.lua), que no existe ahí: avisa
+		-- "unsupported OS — cannot query terminal size" al abrir cualquier .py
+		-- y de todos modos no puede dibujar. Lo dejamos sin cargar.
+		cond = vim.fn.has("win32") == 0,
 		opts = {
 			backend = "kitty",
 			processor = "magick_cli",
@@ -938,7 +955,10 @@ return {
 		ft = "python",
 		init = function()
 			-- Proveedor de imágenes: dibujamos plots (vía image.nvim).
-			vim.g.molten_image_provider = "image.nvim"
+			-- En Windows image.nvim no carga (ver su spec), así que ahí Molten
+			-- se queda con la salida de texto en vez de pedir un proveedor
+			-- que no existe.
+			vim.g.molten_image_provider = vim.fn.has("win32") == 1 and "none" or "image.nvim"
 			vim.g.molten_output_win_max_height = 20
 			vim.g.molten_wrap_output = true
 			-- MODO "solo celda actual": la salida NO se pega inline en el buffer.

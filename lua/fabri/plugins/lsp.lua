@@ -36,8 +36,27 @@ return {
 			"b0o/schemastore.nvim", -- catálogo de JSON/YAML schemas (k8s, compose, GH Actions, etc.)
 		},
 		config = function()
-				require("mason-lspconfig").setup({
-				ensure_installed = { "yamlls", "html" },
+			require("mason-lspconfig").setup({
+				-- Esta lista debe espejar la de vim.lsp.enable() más abajo. Si un
+				-- servidor se habilita pero no se instala, el error no aparece al
+				-- arrancar sino al abrir el primer archivo de ese tipo:
+				-- "Spawning language server ... failed", y el buffer queda sin LSP.
+				-- gopls queda fuera a propósito: lo provee el toolchain de Go.
+				ensure_installed = {
+					"bashls",
+					"cssls",
+					"dockerls",
+					"eslint",
+					"gh_actions_ls",
+					"helm_ls",
+					"html",
+					"jsonls",
+					"lua_ls",
+					"pyright",
+					"terraformls",
+					"ts_ls",
+					"yamlls",
+				},
 				automatic_installation = false,
 			})
 

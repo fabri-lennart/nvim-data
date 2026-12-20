@@ -36,25 +36,29 @@ return {
 				{ "<leader>h", desc = "Search all keyboard shortcuts", icon = "" },
 
 				-- ---------- Pestañas (bufferline) ----------
-				-- Los numeros son los que salen en la barra (numbers = "ordinal").
-				-- Solo se lista la entrada del 1 para no llenar el menu con nueve
-				-- lineas iguales; del 2 al 9 funcionan igual, pero van ocultas.
-				{ "<leader>1", desc = "Go to tab 1…9 (Space + número)", icon = "" },
-				{ "<leader>2", hidden = true },
-				{ "<leader>3", hidden = true },
-				{ "<leader>4", hidden = true },
-				{ "<leader>5", hidden = true },
-				{ "<leader>6", hidden = true },
-				{ "<leader>7", hidden = true },
-				{ "<leader>8", hidden = true },
-				{ "<leader>9", hidden = true },
-				{ "<leader>0", desc = "Go to last tab", icon = "" },
+				-- Los numeros son los que salen en la barra (numbers = "ordinal")
+				-- y la pestaña activa lleva un ● delante. Se listan los nueve
+				-- uno por uno, a proposito: son atajos nuevos y hay que verlos
+				-- en el menu para aprenderselos.
+				{ "<leader>1", desc = "Go to tab 1", icon = "󰬺" },
+				{ "<leader>2", desc = "Go to tab 2", icon = "󰬻" },
+				{ "<leader>3", desc = "Go to tab 3", icon = "󰬼" },
+				{ "<leader>4", desc = "Go to tab 4", icon = "󰬽" },
+				{ "<leader>5", desc = "Go to tab 5", icon = "󰬾" },
+				{ "<leader>6", desc = "Go to tab 6", icon = "󰬿" },
+				{ "<leader>7", desc = "Go to tab 7", icon = "󰭀" },
+				{ "<leader>8", desc = "Go to tab 8", icon = "󰭁" },
+				{ "<leader>9", desc = "Go to tab 9", icon = "󰭂" },
+				{ "<leader>0", desc = "Go to last tab", icon = "󰬹" },
 				{ "<leader>p", desc = "Pick a tab by letter", icon = "" },
 				{ "<leader><", desc = "Move tab left", icon = "" },
 				{ "<leader>>", desc = "Move tab right", icon = "" },
 
 				{ "<leader>uc", desc = "Choose color theme", icon = "" },
 				{ "<leader>ut", desc = "Toggle transparent background", icon = "" },
+				{ "<leader>ar", desc = "Reload file from disk (Claude edits)", icon = "" },
+				{ "<leader>ag", desc = "Ir al siguiente cambio del agente", icon = "" },
+				{ "<leader>af", desc = "Seguir ediciones del agente (auto-scroll)", icon = "" },
 
 				-- ---------- Debug: iconografía explícita para el popup ----------
 				{ "<leader>dt", desc = "Toggle breakpoint", icon = "" },
@@ -99,6 +103,13 @@ return {
 				-- ---------- Terminal: docker ----------
 				{ "<leader>td", desc = "Open LazyDocker", icon = "" },
 				{ "<leader>tt", desc = "Open floating terminal", icon = "" },
+
+				-- ---------- AI ----------
+				{ "<leader>aa", desc = "Claude Code (sidebar)", icon = "󰚩" },
+				{ "<leader>ax", desc = "Codex (sidebar)", icon = "󰚩" },
+				{ "<leader>at", desc = "Claude Code (terminal flotante)", icon = "" },
+				{ "<leader>av", desc = "Avante: toggle sidebar", icon = "󰚩" },
+				{ "<leader>a?", desc = "Avante: provider activo", icon = "󰚩" },
 
 				-- ---------- Splits ----------
 				{ "<leader>sv", desc = "Split window vertically", icon = "" },

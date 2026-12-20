@@ -102,6 +102,10 @@ return {
 					-- Con "buffer_id" saldria el numero interno del buffer, que
 					-- no coincide con el orden y no sirve para saltar.
 					numbers = "ordinal",
+					-- Marca de "estas aqui": un circulo relleno delante de la
+					-- pestaña activa. Es un caracter Unicode normal, no de nerd
+					-- font, asi que se ve aunque la fuente no tenga glifos.
+					indicator = { icon = "● ", style = "icon" },
 					show_buffer_icons = false,
 					separator_style = "thin",
 					always_show_bufferline = false,
@@ -117,6 +121,15 @@ return {
 							separator = false,
 						},
 					},
+				},
+				-- style_preset.minimal apaga negritas, asi que la pestaña activa
+				-- quedaba casi igual que el resto. Las devolvemos solo para la
+				-- seleccionada (nombre, numero y circulo) sin tocar colores, que
+				-- siguen saliendo del tema.
+				highlights = {
+					buffer_selected = { bold = true, italic = false },
+					numbers_selected = { bold = true, italic = false },
+					indicator_selected = { bold = true },
 				},
 			})
 

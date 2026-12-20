@@ -686,9 +686,20 @@ return {
 			-- Una sola conexión mal guardada rompe :DBUIToggle entero.
 			-- Las conexiones viven en stdpath("data").."/db_ui/connections.json".
 			--
-			-- El adapter de DuckDB invoca el binario `duckdb` del PATH, así que
-			-- su versión debe poder leer el storage del archivo: una base escrita
+			-- El adapter de DuckDB invoca el binario `duckdb` del PATH, así que su versión debe poder leer el storage del archivo: una base escrita
 			-- por un duckdb de Python más nuevo no la abre un CLI viejo.
+			--
+			-- Y antes de eso: tiene que ESTAR en el PATH. winget instala el CLI
+			-- dentro de su carpeta de paquete y no deja shim en WinGet\Links, así
+			-- que basta con que Neovim arranque desde una terminal cuyo entorno sea
+			-- anterior a esa instalación para que `executable("duckdb")` dé 0. Ahí
+			-- dadbod no avisa: la UI abre, el árbol sale vacío y las queries no
+			-- devuelven nada. Lo anclamos nosotros para no depender del arranque.
+			local duckdb_dir = vim.fs.normalize(vim.fn.expand("$LOCALAPPDATA"))
+				.. "/Microsoft/WinGet/Packages/DuckDB.cli_Microsoft.Winget.Source_8wekyb3d8bbwe"
+			if vim.fn.executable("duckdb") == 0 and vim.fn.isdirectory(duckdb_dir) == 1 then
+				vim.env.PATH = duckdb_dir .. ";" .. vim.env.PATH
+			end
 		end,
 		-- keys los registra lazy y carga el plugin bajo demanda al pulsarlos
 		keys = {

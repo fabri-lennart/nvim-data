@@ -46,9 +46,39 @@ return {
 				on_open = function() vim.cmd("startinsert!") end,
 			})
 
+			-- Claude Code — CLI directo, sin Avante ni ACP.
+			-- Alternativa cruda al sidebar (<leader>aa): el binario tal cual,
+			-- en ventana flotante. Vive en <leader>at.
+			local claude_code = Terminal:new({
+				cmd = "claude",
+				direction = "float",
+				hidden = true,
+				close_on_exit = true,
+				on_open = function(term)
+					vim.cmd("startinsert!")
+					-- Claude Code usa <Esc> para interrumpir: no se lo robamos
+					-- con el mapeo global de toggleterm. Para salir a normal: <C-\><C-n>.
+					vim.schedule(function()
+						if vim.api.nvim_buf_is_valid(term.bufnr) then
+							vim.keymap.set("t", "<esc>", "<esc>", {
+								buffer = term.bufnr,
+								desc = "Claude Code: Esc va al CLI (salir: Ctrl+\\ Ctrl+n)",
+							})
+						end
+					end)
+				end,
+			})
+
 			local map = vim.keymap.set
 			map("n", "<leader>tt", function() float_term:toggle() end, { desc = "Floating terminal" })
 			map("n", "<leader>td", function() lazydocker:toggle() end, { desc = "LazyDocker (containers)" })
+			map("n", "<leader>at", function()
+				if vim.fn.executable("claude") == 0 then
+					vim.notify("claude no esta en el PATH de nvim", vim.log.levels.ERROR)
+					return
+				end
+				claude_code:toggle()
+			end, { desc = "Claude Code (terminal flotante)" })
 			map("n", "<leader>th", "<cmd>ToggleTerm direction=horizontal<cr>", { desc = "Horizontal terminal" })
 			map("n", "<leader>tv", "<cmd>ToggleTerm direction=vertical<cr>", { desc = "Vertical terminal" })
 

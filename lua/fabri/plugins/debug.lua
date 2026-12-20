@@ -16,9 +16,9 @@ return {
 
 			-- Main debug flow (F keys are standard across all IDEs)
 			map("n", "<F5>", dap.continue, d("Debug: start or continue")) -- start / continue
-			map("n", "<F10>", dap.step_over, d("Debug: step over")) -- step over
-			map("n", "<F11>", dap.step_into, d("Debug: step into")) -- step into
-			map("n", "<F12>", dap.step_out, d("Debug: step out")) -- step out
+			map("n", "<F10>", dap.step_over, d("Debug: step over"))    -- step over
+			map("n", "<F11>", dap.step_into, d("Debug: step into"))    -- step into
+			map("n", "<F12>", dap.step_out, d("Debug: step out"))      -- step out
 
 			-- Debug controls under <leader>d
 			map("n", "<leader>dc", dap.continue, d("Start or continue debugging"))
@@ -35,12 +35,28 @@ return {
 			map("n", "<leader>dr", dap.repl.open, d("Open debug console"))
 			map("n", "<leader>dx", dap.terminate, d("Stop debugging"))
 
-			local dap = require("dap")
 			local adapter = vim.fn.stdpath("data") .. "/mason/packages/js-debug-adapter/js-debug/src/dapDebugServer.js"
+
+			-- js-debug-adapter es un paquete DAP, no un servidor LSP: el
+			-- ensure_installed de mason-lspconfig (lsp.lua) NO lo cubre. Si acá
+			-- sólo avisamos, el aviso vuelve en cada arranque porque nada lo
+			-- instala nunca. Así que lo instalamos y seguimos registrando el
+			-- adapter: queda operativo al reiniciar.
 			if not vim.uv.fs_stat(adapter) then
-				vim.notify("Install js-debug-adapter with :MasonInstall js-debug-adapter", vim.log.levels.WARN)
-				return
+				pcall(function()
+					local registry = require("mason-registry")
+					local pkg = registry.get_package("js-debug-adapter")
+					if not pkg:is_installed() then
+						vim.notify("Instalando js-debug-adapter…", vim.log.levels.INFO)
+						pkg:install():once("closed", function()
+							vim.schedule(function()
+								vim.notify("js-debug-adapter listo. Reiniciá Neovim.", vim.log.levels.INFO)
+							end)
+						end)
+					end
+				end)
 			end
+
 			for _, name in ipairs({ "pwa-node", "pwa-chrome" }) do
 				dap.adapters[name] = {
 					type = "server",
@@ -100,10 +116,10 @@ return {
 					{
 						-- Left panel: scopes + breakpoints + stacks
 						elements = {
-							{ id = "scopes", size = 0.4 },
+							{ id = "scopes",      size = 0.4 },
 							{ id = "breakpoints", size = 0.2 },
-							{ id = "stacks", size = 0.2 },
-							{ id = "watches", size = 0.2 },
+							{ id = "stacks",      size = 0.2 },
+							{ id = "watches",     size = 0.2 },
 						},
 						size = 40,
 						position = "left",
@@ -111,7 +127,7 @@ return {
 					{
 						-- Bottom panel: repl + console output
 						elements = {
-							{ id = "repl", size = 0.5 },
+							{ id = "repl",    size = 0.5 },
 							{ id = "console", size = 0.5 },
 						},
 						size = 12,
@@ -149,9 +165,12 @@ return {
 
 			local map = vim.keymap.set
 
-			map("n", "<leader>dm", require("dap-python").test_method, { noremap = true, silent = true, desc = "Python: debug test method" })
-			map("n", "<leader>dC", require("dap-python").test_class, { noremap = true, silent = true, desc = "Python: debug test class" })
-			map("v", "<leader>ds", require("dap-python").debug_selection, { noremap = true, silent = true, desc = "Python: debug selection" })
+			map("n", "<leader>dm", require("dap-python").test_method,
+				{ noremap = true, silent = true, desc = "Python: debug test method" })
+			map("n", "<leader>dC", require("dap-python").test_class,
+				{ noremap = true, silent = true, desc = "Python: debug test class" })
+			map("v", "<leader>ds", require("dap-python").debug_selection,
+				{ noremap = true, silent = true, desc = "Python: debug selection" })
 		end,
 	},
 

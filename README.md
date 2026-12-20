@@ -52,3 +52,49 @@ No distributions, no abstractions — just Lua.
 - Open a `.py` file with `# %%` cells or an `.ipynb`, start a kernel with Space j i, then run the current cell with Space j c.
 - Cell output appears in a floating window; Space j o reopens it. Plot rendering needs ImageMagick and a terminal that supports the configured image protocol.
 - Press F1 and search for `Jupyter` to see the remaining shortcuts.
+
+## Watching Claude Code edit, live
+
+Three modules turn Neovim into the surface where the agent's edits happen,
+instead of something you check afterwards:
+
+| Module | Job |
+|---|---|
+| `core/agentserver.lua` | Publishes this instance's RPC address so Claude Code can reach it, and exposes `ClaudeAgentOpen` / `ClaudeAgentSync` |
+| `core/autoreload.lua` | Re-reads a buffer when the file changed on disk |
+| `core/editflash.lua` | Replays the change character by character, then fades the touched lines |
+
+The agent side is `~/.claude/hooks/nvim-sync.ps1`, wired as PreToolUse and
+PostToolUse hooks in `~/.claude/settings.json`. Before each write it opens the
+file in a tab; after each write it forces the reload so the animation plays
+even while Neovim sits unfocused in another window.
+
+**A file that does not exist yet is opened after the write, not before.** This
+is deliberate and worth not "fixing": a buffer sitting on a nonexistent file
+makes Neovim raise W13 the moment the file appears, and W13 is a modal prompt
+that freezes the editor. It cannot be answered programmatically either — the
+W13 branch skips `FileChangedShell` entirely, so `v:fcs_choice` is never read,
+and the warning fires only once per buffer (`BF_NEW_W`), after which no
+`checktime` will ever reload that file again. Deferring the open sidesteps all
+of it; `editflash.seed()` supplies the empty "before" so the animation still
+starts from nothing.
+
+**The address file is `nvim-data/claude-nvim-server.txt`.** With several Neovim
+instances open, the last one focused wins. `:ClaudeAgentClaim` takes it back.
+
+| Keymap / command | Does |
+|---|---|
+| `<leader>aa` | Toggle automatic opening by the agent |
+| `<leader>as` / `:ClaudeAgentStatus` | Who the agent is talking to right now |
+| `<leader>ac` / `:ClaudeAgentClaim` | Make the agent use *this* instance |
+| `<leader>ag` | Jump between the agent's changes in the buffer |
+| `<leader>af` | Toggle follow-the-cursor while it types |
+| `<leader>ap` | Toggle the typing replay |
+| `<leader>ar` | Force a disk check |
+| `:EditflashDemo` | See the effect without waiting for the agent |
+
+Honest about the limits: the agent writes whole files at once, so the typing is
+a reconstruction between the known before and after, not a keystroke feed.
+Content and positions are real, the rhythm is invented. Changes over 600 touched
+lines skip the replay. And `CLAUDE_NVIM_PACE_MS=0` removes the ~1.9s the hook
+waits between files, at the cost of edits outrunning the animation.

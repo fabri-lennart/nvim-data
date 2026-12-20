@@ -97,6 +97,11 @@ return {
 				options = {
 					mode = "buffers",
 					style_preset = require("bufferline").style_preset.minimal,
+					-- "ordinal" = la posicion visual en la barra (1, 2, 3...),
+					-- que es la que usa BufferLineGoToBuffer en <leader>1-9.
+					-- Con "buffer_id" saldria el numero interno del buffer, que
+					-- no coincide con el orden y no sirve para saltar.
+					numbers = "ordinal",
 					show_buffer_icons = false,
 					separator_style = "thin",
 					always_show_bufferline = false,
@@ -116,12 +121,32 @@ return {
 			})
 
 			local map = vim.keymap.set
-			local opts = { noremap = true, silent = true }
+			local function opts(desc)
+				return { noremap = true, silent = true, desc = desc }
+			end
 
-			map("n", "<Tab>", "<cmd>BufferLineCycleNext<cr>", opts)
-			map("n", "<S-Tab>", "<cmd>BufferLineCyclePrev<cr>", opts)
-			map("n", "<leader>x", "<cmd>bdelete<cr>", opts)
-			map("n", "<leader>X", "<cmd>bdelete!<cr>", opts)
+			-- Moverse una pestaña adelante / atrás
+			map("n", "<Tab>", "<cmd>BufferLineCycleNext<cr>", opts("Next tab"))
+			map("n", "<S-Tab>", "<cmd>BufferLineCyclePrev<cr>", opts("Previous tab"))
+
+			-- Salto directo a la pestaña N, el numero que sale en la barra.
+			-- Evita tener que encadenar <Tab> hasta llegar.
+			for i = 1, 9 do
+				map("n", "<leader>" .. i, "<cmd>BufferLineGoToBuffer " .. i .. "<cr>",
+					opts("Go to tab " .. i))
+			end
+			-- -1 en bufferline significa "la ultima", sean las que sean.
+			map("n", "<leader>0", "<cmd>BufferLineGoToBuffer -1<cr>", opts("Go to last tab"))
+
+			-- Cuando hay mas de 9: marca cada pestaña con una letra y saltas a ella.
+			map("n", "<leader>p", "<cmd>BufferLinePick<cr>", opts("Pick a tab by letter"))
+
+			-- Reordenar la pestaña actual dentro de la barra.
+			map("n", "<leader>>", "<cmd>BufferLineMoveNext<cr>", opts("Move tab right"))
+			map("n", "<leader><", "<cmd>BufferLineMovePrev<cr>", opts("Move tab left"))
+
+			map("n", "<leader>x", "<cmd>bdelete<cr>", opts("Close tab"))
+			map("n", "<leader>X", "<cmd>bdelete!<cr>", opts("Close tab (discard changes)"))
 		end,
 	},
 

@@ -34,6 +34,25 @@ return {
 				{ "<leader>e", group = "File explorer", icon = "" },
 				{ "<leader>u", group = "Appearance", icon = "" },
 				{ "<leader>h", desc = "Search all keyboard shortcuts", icon = "" },
+
+				-- ---------- Pestañas (bufferline) ----------
+				-- Los numeros son los que salen en la barra (numbers = "ordinal").
+				-- Solo se lista la entrada del 1 para no llenar el menu con nueve
+				-- lineas iguales; del 2 al 9 funcionan igual, pero van ocultas.
+				{ "<leader>1", desc = "Go to tab 1…9 (Space + número)", icon = "" },
+				{ "<leader>2", hidden = true },
+				{ "<leader>3", hidden = true },
+				{ "<leader>4", hidden = true },
+				{ "<leader>5", hidden = true },
+				{ "<leader>6", hidden = true },
+				{ "<leader>7", hidden = true },
+				{ "<leader>8", hidden = true },
+				{ "<leader>9", hidden = true },
+				{ "<leader>0", desc = "Go to last tab", icon = "" },
+				{ "<leader>p", desc = "Pick a tab by letter", icon = "" },
+				{ "<leader><", desc = "Move tab left", icon = "" },
+				{ "<leader>>", desc = "Move tab right", icon = "" },
+
 				{ "<leader>uc", desc = "Choose color theme", icon = "" },
 				{ "<leader>ut", desc = "Toggle transparent background", icon = "" },
 

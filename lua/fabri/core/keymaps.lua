@@ -58,10 +58,10 @@ map("n", "<leader>s+", ":resize +2<CR>", opts("Ctrl+Up: make panel taller"))
 map("n", "<leader>s-", ":resize -2<CR>", opts("Ctrl+Down: make panel shorter"))
 map("n", "<leader>s<", ":vertical resize -2<CR>", opts("Ctrl+Left: make panel narrower"))
 map("n", "<leader>s>", ":vertical resize +2<CR>", opts("Ctrl+Right: make panel wider"))
--- Move between buffers
-map("n", "<Tab>", ":bnext<CR>", opts("Next buffer"))
-map("n", "<S-Tab>", ":bprevious<CR>", opts("Previous buffer"))
-map("n", "<leader>x", ":bdelete<CR>", opts("Close buffer"))
+-- Moverse entre pestañas: <Tab>, <S-Tab>, <leader>1-9, <leader>0, <leader>p.
+-- Viven en plugins/ui.lua junto a bufferline, que es quien manda el orden de
+-- la barra. Antes estaban duplicados aqui con :bnext/:bprevious, pero ui.lua
+-- carga despues y los pisaba, asi que esta copia no hacia nada.
 
 -- Better indent in visual mode (stays selected)
 map("v", "<", "<gv", opts("Indent left"))

@@ -49,7 +49,7 @@ return {
 				{ "<leader>7", desc = "Go to tab 7", icon = "󰭀" },
 				{ "<leader>8", desc = "Go to tab 8", icon = "󰭁" },
 				{ "<leader>9", desc = "Go to tab 9", icon = "󰭂" },
-				{ "<leader>0", desc = "Go to last tab", icon = "󰬹" },
+				{ "<leader>0", desc = "Go to last tab", icon = "󰘁" },
 				{ "<leader>p", desc = "Pick a tab by letter", icon = "" },
 				{ "<leader><", desc = "Move tab left", icon = "" },
 				{ "<leader>>", desc = "Move tab right", icon = "" },

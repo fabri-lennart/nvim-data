@@ -151,8 +151,26 @@ return {
 			-- -1 en bufferline significa "la ultima", sean las que sean.
 			map("n", "<leader>0", "<cmd>BufferLineGoToBuffer -1<cr>", opts("Go to last tab"))
 
+			-- Un unico comando para el numero, en vez de nueve entradas en el
+			-- menu de which-key:  :Tab 7  salta a la 7, y  :Tab  a secas lo
+			-- pregunta. Acepta tambien -1 para la ultima.
+			vim.api.nvim_create_user_command("Tab", function(o)
+				local n = tonumber(o.args)
+				if not n then
+					local answer = vim.fn.input("Ir a la tab numero: ")
+					vim.cmd("redraw")
+					n = tonumber(answer)
+					if not n then
+						return vim.notify("Tab: hace falta un numero", vim.log.levels.WARN)
+					end
+				end
+				vim.cmd("BufferLineGoToBuffer " .. n)
+			end, { nargs = "?", desc = "Ir a la pestaña N de la barra" })
+
+			map("n", "<leader>p", "<cmd>Tab<cr>", opts("Go to tab by number"))
+
 			-- Cuando hay mas de 9: marca cada pestaña con una letra y saltas a ella.
-			map("n", "<leader>p", "<cmd>BufferLinePick<cr>", opts("Pick a tab by letter"))
+			map("n", "<leader>P", "<cmd>BufferLinePick<cr>", opts("Pick a tab by letter"))
 
 			-- Reordenar la pestaña actual dentro de la barra.
 			map("n", "<leader>>", "<cmd>BufferLineMoveNext<cr>", opts("Move tab right"))

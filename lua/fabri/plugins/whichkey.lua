@@ -36,23 +36,23 @@ return {
 				{ "<leader>h", desc = "Search all keyboard shortcuts", icon = "" },
 
 				-- ---------- Pestañas (bufferline) ----------
-				-- Los numeros son los que salen en la barra (numbers = "ordinal")
-				-- y la pestaña activa lleva un ● delante. Se listan los nueve
-				-- uno por uno, a proposito: son atajos nuevos y hay que verlos
-				-- en el menu para aprenderselos.
-				{ "<leader>1", desc = "Go to tab 1", icon = "󰬺" },
-				{ "<leader>2", desc = "Go to tab 2", icon = "󰬻" },
-				{ "<leader>3", desc = "Go to tab 3", icon = "󰬼" },
-				{ "<leader>4", desc = "Go to tab 4", icon = "󰬽" },
-				{ "<leader>5", desc = "Go to tab 5", icon = "󰬾" },
-				{ "<leader>6", desc = "Go to tab 6", icon = "󰬿" },
-				{ "<leader>7", desc = "Go to tab 7", icon = "󰭀" },
-				{ "<leader>8", desc = "Go to tab 8", icon = "󰭁" },
-				{ "<leader>9", desc = "Go to tab 9", icon = "󰭂" },
-				{ "<leader>0", desc = "Go to last tab", icon = "󰘁" },
-				{ "<leader>p", desc = "Pick a tab by letter", icon = "" },
-				{ "<leader><", desc = "Move tab left", icon = "" },
-				{ "<leader>>", desc = "Move tab right", icon = "" },
+				-- Dos lineas, no trece. Los atajos <leader>2-9, 0, P, < y >
+				-- siguen funcionando: solo se ocultan del menu, que es donde
+				-- estorbaban. La linea del 1 los resume y :Tab cubre el resto.
+				{ "<leader>p", desc = "Tab: ir a la número…", icon = "󰎠" },
+				{ "<leader>1", desc = "Tab 1…9 directo  ·  Tab/Shift+Tab = sig/ant", icon = "󰓩" },
+				{ "<leader>2", hidden = true },
+				{ "<leader>3", hidden = true },
+				{ "<leader>4", hidden = true },
+				{ "<leader>5", hidden = true },
+				{ "<leader>6", hidden = true },
+				{ "<leader>7", hidden = true },
+				{ "<leader>8", hidden = true },
+				{ "<leader>9", hidden = true },
+				{ "<leader>0", hidden = true },
+				{ "<leader>P", hidden = true },
+				{ "<leader><", hidden = true },
+				{ "<leader>>", hidden = true },
 
 				{ "<leader>uc", desc = "Choose color theme", icon = "" },
 				{ "<leader>ut", desc = "Toggle transparent background", icon = "" },

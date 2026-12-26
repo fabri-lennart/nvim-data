@@ -102,7 +102,7 @@ return {
 					return
 				end
 				claude_code:toggle()
-			end, { desc = "Claude Code: terminal" })
+			end, { desc = "Claude: terminal" })
 			map("n", "<leader>aX", function()
 				if not codex then
 					local cmd = codex_cmd()
@@ -113,7 +113,7 @@ return {
 					codex = agent_terminal("Codex", cmd)
 				end
 				codex:toggle()
-			end, { desc = "Codex: terminal" })
+			end, { desc = "ChatGPT (Codex): terminal" })
 			map("n", "<leader>th", "<cmd>ToggleTerm direction=horizontal<cr>", { desc = "Horizontal terminal" })
 			map("n", "<leader>tv", "<cmd>ToggleTerm direction=vertical<cr>", { desc = "Vertical terminal" })
 

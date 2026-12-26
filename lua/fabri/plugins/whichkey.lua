@@ -30,7 +30,7 @@ return {
 				{ "<leader>R", group = "HTTP requests", icon = "󱂛" },
 				{ "<leader>i", group = "Terraform", icon = "󱁢" },
 				{ "<leader>j", group = "Jupyter cells", icon = "" },
-				{ "<leader>a", group = "AI chat", icon = "󰚩" },
+				{ "<leader>a", group = "AI: c = Claude, x = ChatGPT", icon = "󰚩" },
 				{ "<leader>e", group = "File explorer", icon = "" },
 				{ "<leader>u", group = "Appearance", icon = "" },
 				{ "<leader>h", desc = "Search all keyboard shortcuts", icon = "" },
@@ -89,10 +89,10 @@ return {
 
 				-- ---------- AI ----------
 				-- One key per agent: lowercase = chat sidebar, uppercase = terminal.
-				{ "<leader>ac", desc = "Claude Code: chat sidebar", icon = "󰚩" },
-				{ "<leader>ax", desc = "Codex: chat sidebar", icon = "󰚩" },
-				{ "<leader>aC", desc = "Claude Code: terminal", icon = "" },
-				{ "<leader>aX", desc = "Codex: terminal", icon = "" },
+				{ "<leader>ac", desc = "Claude: chat sidebar", icon = "󰚩" },
+				{ "<leader>ax", desc = "ChatGPT (Codex): chat sidebar", icon = "󰚩" },
+				{ "<leader>aC", desc = "Claude: terminal", icon = "" },
+				{ "<leader>aX", desc = "ChatGPT (Codex): terminal", icon = "" },
 				{ "<leader>av", desc = "Show or hide chat sidebar", icon = "󰚩" },
 				{ "<leader>am", desc = "Choose model for current agent", icon = "󰚩" },
 				{ "<leader>a?", desc = "Show active agent", icon = "󰚩" },

@@ -88,8 +88,8 @@ return {
             -- One key per agent, so switching between Claude Code and Codex
             -- is a single keystroke. Lowercase = chat sidebar, uppercase =
             -- the raw CLI in a floating terminal (see terminal.lua).
-            { "<leader>ac", avante_chat("claude-code"), desc = "Claude Code: chat sidebar" },
-            { "<leader>ax", avante_chat("codex"), desc = "Codex: chat sidebar" },
+            { "<leader>ac", avante_chat("claude-code"), desc = "Claude: chat sidebar" },
+            { "<leader>ax", avante_chat("codex"), desc = "ChatGPT (Codex): chat sidebar" },
             { "<leader>av", function() require("avante").toggle() end, desc = "Show or hide chat sidebar" },
             {
                 "<leader>am",

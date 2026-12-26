@@ -100,8 +100,8 @@ Lowercase opens the Avante chat sidebar, uppercase the raw CLI in a float.
 
 | Keymap | Does |
 |---|---|
-| `<leader>ac` / `<leader>ax` | Claude Code / Codex chat sidebar |
-| `<leader>aC` / `<leader>aX` | Claude Code / Codex terminal |
+| `<leader>ac` / `<leader>ax` | Claude Code / ChatGPT (Codex) chat sidebar |
+| `<leader>aC` / `<leader>aX` | Claude Code / ChatGPT (Codex) terminal |
 | `<leader>am` | Choose the model for the current agent |
 | `<leader>av` | Show or hide the sidebar |
 | `<leader>a?` | Which agent is active |

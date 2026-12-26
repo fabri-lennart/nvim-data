@@ -1,6 +1,6 @@
--- Abre el sidebar de Avante con un provider fijo.
--- Avante restaura el provider guardado en el historial del proyecto, asi que
--- hay que forzarlo y arrancar chat nuevo o se queda pegado al anterior.
+-- Opens the Avante sidebar with a fixed agent.
+-- Avante restores the provider saved in the project history, so we force it
+-- and start a fresh chat, otherwise it sticks to whatever ran last.
 local function avante_chat(provider)
     return function()
         require("avante.api").switch_provider(provider)
@@ -69,28 +69,37 @@ return {
                     },
                 },
             },
-            behaviour = { auto_suggestions = false },
+            behaviour = {
+                auto_suggestions = false,
+                -- Avante's default <leader>a* keys (ask, refresh, focus,
+                -- toggle suggestion, add file...) silently overwrote ours:
+                -- <leader>ar, <leader>af, <leader>as and <leader>ac all ended
+                -- up doing an Avante thing instead of what the menu said. We
+                -- turn them all off and bind only what we use, in `keys` below.
+                auto_set_keymaps = false,
+            },
             mappings = {
-                -- Avante se pisaba nuestros atajos: por eso <leader>aa abria la
-                -- terminal y no el sidebar. Movemos sus defaults que chocan.
-                ask = "<leader>aq",                      -- libera <leader>aa (Claude sidebar)
-                toggle = { default = "<leader>av" },     -- libera <leader>at (Claude terminal)
-                files = { add_current = "<leader>ak" },  -- libera <leader>ac (alias Claude)
-                select_model = "<leader>al",             -- libera <leader>a? (provider activo)
                 sidebar = {
                     close_from_input = { normal = "q", insert = "<C-d>" },
                 },
             },
         },
         keys = {
-            -- Claude Code en panel lateral, igual que Codex.
-            { "<leader>aa", avante_chat("claude-code"), desc = "Avante: Claude Code (sidebar)" },
-            { "<leader>ac", avante_chat("claude-code"), desc = "Avante: Claude Code (sidebar)" },
-            { "<leader>ax", avante_chat("codex"), desc = "Avante: Codex (sidebar)" },
+            -- One key per agent, so switching between Claude Code and Codex
+            -- is a single keystroke. Lowercase = chat sidebar, uppercase =
+            -- the raw CLI in a floating terminal (see terminal.lua).
+            { "<leader>ac", avante_chat("claude-code"), desc = "Claude Code: chat sidebar" },
+            { "<leader>ax", avante_chat("codex"), desc = "Codex: chat sidebar" },
+            { "<leader>av", function() require("avante").toggle() end, desc = "Show or hide chat sidebar" },
+            {
+                "<leader>am",
+                function() require("avante.api").select_acp_model() end,
+                desc = "Choose model for current agent",
+            },
             {
                 "<leader>a?",
-                function() vim.notify("Avante provider: " .. require("avante.config").provider) end,
-                desc = "Avante: que provider esta activo",
+                function() vim.notify("Active agent: " .. require("avante.config").provider) end,
+                desc = "Show active agent",
             },
         },
     },

@@ -34,7 +34,7 @@ return {
 
 			local Terminal = require("toggleterm.terminal").Terminal
 
-			-- Terminal flotante de propósito general
+			-- General-purpose floating terminal
 			local float_term = Terminal:new({ direction = "float", hidden = true })
 
 			-- LazyDocker (gestión visual de contenedores, logs y volúmenes)
@@ -46,43 +46,78 @@ return {
 				on_open = function() vim.cmd("startinsert!") end,
 			})
 
-			-- Claude Code — CLI directo, sin Avante ni ACP.
-			-- Alternativa cruda al sidebar (<leader>aa): el binario tal cual,
-			-- en ventana flotante. Vive en <leader>at.
-			local claude_code = Terminal:new({
-				cmd = "claude",
-				direction = "float",
-				hidden = true,
-				close_on_exit = true,
-				on_open = function(term)
-					vim.cmd("startinsert!")
-					-- Claude Code usa <Esc> para interrumpir: no se lo robamos
-					-- con el mapeo global de toggleterm. Para salir a normal: <C-\><C-n>.
-					vim.schedule(function()
-						if vim.api.nvim_buf_is_valid(term.bufnr) then
-							vim.keymap.set("t", "<esc>", "<esc>", {
-								buffer = term.bufnr,
-								desc = "Claude Code: Esc va al CLI (salir: Ctrl+\\ Ctrl+n)",
-							})
-						end
-					end)
-				end,
-			})
+			-- AI agent CLIs, raw, in a floating terminal. No Avante, no ACP: the
+			-- binary as-is. The chat sidebars live in ai.lua (<leader>ac / <leader>ax);
+			-- these are the uppercase twins (<leader>aC / <leader>aX).
+			local function agent_terminal(name, cmd)
+				return Terminal:new({
+					cmd = cmd,
+					direction = "float",
+					hidden = true,
+					close_on_exit = true,
+					on_open = function(term)
+						vim.cmd("startinsert!")
+						-- Both CLIs use <Esc> to interrupt, so don't let toggleterm's
+						-- global <Esc> steal it. To get to normal mode: <C-\><C-n>.
+						vim.schedule(function()
+							if vim.api.nvim_buf_is_valid(term.bufnr) then
+								vim.keymap.set("t", "<esc>", "<esc>", {
+									buffer = term.bufnr,
+									desc = name .. ": Esc goes to the CLI (leave: Ctrl+\\ Ctrl+n)",
+								})
+							end
+						end)
+					end,
+				})
+			end
+
+			-- Codex isn't installed globally, but codex-acp (the sidebar backend)
+			-- ships its own copy of the CLI. Prefer a `codex` on PATH, fall back to
+			-- that bundled one so the shortcut works without a second install.
+			local function codex_cmd()
+				if vim.fn.executable("codex") == 1 then
+					return "codex"
+				end
+				-- Forward slashes so the path survives both Git Bash and cmd quoting.
+				local bundled = vim.fs.normalize(vim.fs.joinpath(
+					vim.fn.getenv("APPDATA"),
+					"npm", "node_modules", "@agentclientprotocol", "codex-acp",
+					"node_modules", "@openai", "codex", "bin", "codex.js"
+				))
+				if vim.fn.filereadable(bundled) == 1 and vim.fn.executable("node") == 1 then
+					return ("node %s"):format(vim.fn.shellescape(bundled))
+				end
+				return nil
+			end
+
+			local claude_code = agent_terminal("Claude Code", "claude")
+			local codex -- built on first use, once we know which command to run
 
 			local map = vim.keymap.set
 			map("n", "<leader>tt", function() float_term:toggle() end, { desc = "Floating terminal" })
 			map("n", "<leader>td", function() lazydocker:toggle() end, { desc = "LazyDocker (containers)" })
-			map("n", "<leader>at", function()
+			map("n", "<leader>aC", function()
 				if vim.fn.executable("claude") == 0 then
-					vim.notify("claude no esta en el PATH de nvim", vim.log.levels.ERROR)
+					vim.notify("claude is not on Neovim's PATH", vim.log.levels.ERROR)
 					return
 				end
 				claude_code:toggle()
-			end, { desc = "Claude Code (terminal flotante)" })
+			end, { desc = "Claude Code: terminal" })
+			map("n", "<leader>aX", function()
+				if not codex then
+					local cmd = codex_cmd()
+					if not cmd then
+						vim.notify("codex not found: install it or reinstall codex-acp", vim.log.levels.ERROR)
+						return
+					end
+					codex = agent_terminal("Codex", cmd)
+				end
+				codex:toggle()
+			end, { desc = "Codex: terminal" })
 			map("n", "<leader>th", "<cmd>ToggleTerm direction=horizontal<cr>", { desc = "Horizontal terminal" })
 			map("n", "<leader>tv", "<cmd>ToggleTerm direction=vertical<cr>", { desc = "Vertical terminal" })
 
-			-- Atajos cómodos dentro del modo terminal
+			-- Handy keys inside terminal mode
 			local function set_terminal_keymaps()
 				local function term_opts(desc) return { buffer = 0, desc = desc } end
 				map("t", "<esc>", [[<C-\><C-n>]], term_opts("Leave terminal input mode"))

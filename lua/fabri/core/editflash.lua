@@ -364,13 +364,13 @@ local group = vim.api.nvim_create_augroup("fabri_editflash", { clear = true })
 load_colors()
 vim.api.nvim_create_autocmd("ColorScheme", {
   group = group,
-  desc = "Recalcular colores al cambiar de tema",
+  desc = "Recompute colors when the theme changes",
   callback = load_colors,
 })
 
 vim.api.nvim_create_autocmd({ "BufReadPost", "BufWritePost" }, {
   group = group,
-  desc = "Guardar copia del buffer (punto de comparacion)",
+  desc = "Snapshot the buffer (baseline for the diff)",
   callback = function(ev)
     if not replaying[ev.buf] then
       snapshot(ev.buf)
@@ -381,7 +381,7 @@ vim.api.nvim_create_autocmd({ "BufReadPost", "BufWritePost" }, {
 local timers = {}
 vim.api.nvim_create_autocmd({ "TextChanged", "TextChangedI" }, {
   group = group,
-  desc = "Refrescar la copia cuando dejas de teclear, para no marcar tus edits",
+  desc = "Refresh the snapshot when you stop typing, so your own edits are not flagged",
   callback = function(ev)
     local buf = ev.buf
     if replaying[buf] then
@@ -448,7 +448,7 @@ end
 
 vim.api.nvim_create_autocmd("FileChangedShellPost", {
   group = group,
-  desc = "Animar lo que cambio el proceso externo",
+  desc = "Animate what the external process changed",
   callback = function(ev)
     external(ev.buf)
   end,
@@ -456,7 +456,7 @@ vim.api.nvim_create_autocmd("FileChangedShellPost", {
 
 vim.api.nvim_create_autocmd("BufDelete", {
   group = group,
-  desc = "Soltar la copia al cerrar el buffer",
+  desc = "Drop the snapshot when the buffer closes",
   callback = function(ev)
     snapshots[ev.buf], prev[ev.buf] = nil, nil
     gen[ev.buf], last[ev.buf], timers[ev.buf] = nil, nil, nil
@@ -496,7 +496,7 @@ vim.api.nvim_create_user_command("EditflashDemo", function()
   replay(buf, win, old_lines, new_lines, hunks, function()
     flash(buf, hunks)
   end)
-end, { desc = "Editflash: demostrar el efecto de tecleo en el buffer actual" })
+end, { desc = "Editflash: demo the typing effect on the current buffer" })
 
 -- -------------------------------------------------------------- keymaps ----
 
@@ -505,24 +505,24 @@ vim.keymap.set("n", "<leader>ag", function()
   local buf = vim.api.nvim_get_current_buf()
   local marks = last[buf]
   if not marks or #marks == 0 then
-    vim.notify("Sin cambios externos registrados en este buffer", vim.log.levels.INFO)
+    vim.notify("No external changes recorded in this buffer", vim.log.levels.INFO)
     return
   end
   idx = idx % #marks + 1
   vim.api.nvim_win_set_cursor(0, { math.min(marks[idx], vim.api.nvim_buf_line_count(buf)), 0 })
   vim.cmd("normal! zz")
-  vim.notify(("Cambio %d/%d (linea %d)"):format(idx, #marks, marks[idx]), vim.log.levels.INFO)
-end, { noremap = true, silent = true, desc = "Ir al siguiente cambio del agente" })
+  vim.notify(("Change %d/%d (line %d)"):format(idx, #marks, marks[idx]), vim.log.levels.INFO)
+end, { noremap = true, silent = true, desc = "Agent: go to next change" })
 
 vim.keymap.set("n", "<leader>af", function()
   config.follow = not config.follow
-  vim.notify("Seguir el cursor del agente: " .. (config.follow and "ON" or "OFF"), vim.log.levels.INFO)
-end, { noremap = true, silent = true, desc = "Seguir el cursor del agente (auto-scroll)" })
+  vim.notify("Follow agent cursor: " .. (config.follow and "ON" or "OFF"), vim.log.levels.INFO)
+end, { noremap = true, silent = true, desc = "Agent: follow edits (auto-scroll)" })
 
 vim.keymap.set("n", "<leader>ap", function()
   config.replay = not config.replay
-  vim.notify("Replay de tecleo: " .. (config.replay and "ON" or "OFF"), vim.log.levels.INFO)
-end, { noremap = true, silent = true, desc = "Activar/desactivar el replay de tecleo" })
+  vim.notify("Typing replay: " .. (config.replay and "ON" or "OFF"), vim.log.levels.INFO)
+end, { noremap = true, silent = true, desc = "Agent: toggle typing replay" })
 
 -- Puntos de entrada para agentserver.lua:
 --   prime(buf)       guarda la foto del buffer como "antes" del cambio

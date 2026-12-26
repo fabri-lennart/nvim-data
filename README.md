@@ -84,14 +84,31 @@ instances open, the last one focused wins. `:ClaudeAgentClaim` takes it back.
 
 | Keymap / command | Does |
 |---|---|
-| `<leader>aa` | Toggle automatic opening by the agent |
+| `<leader>ao` | Toggle automatic opening by the agent |
 | `<leader>as` / `:ClaudeAgentStatus` | Who the agent is talking to right now |
-| `<leader>ac` / `:ClaudeAgentClaim` | Make the agent use *this* instance |
+| `<leader>au` / `:ClaudeAgentClaim` | Make the agent use *this* instance |
 | `<leader>ag` | Jump between the agent's changes in the buffer |
 | `<leader>af` | Toggle follow-the-cursor while it types |
 | `<leader>ap` | Toggle the typing replay |
 | `<leader>ar` | Force a disk check |
 | `:EditflashDemo` | See the effect without waiting for the agent |
+
+### Switching agents
+
+Claude Code and Codex each get their own key, so alternating is one keystroke.
+Lowercase opens the Avante chat sidebar, uppercase the raw CLI in a float.
+
+| Keymap | Does |
+|---|---|
+| `<leader>ac` / `<leader>ax` | Claude Code / Codex chat sidebar |
+| `<leader>aC` / `<leader>aX` | Claude Code / Codex terminal |
+| `<leader>am` | Choose the model for the current agent |
+| `<leader>av` | Show or hide the sidebar |
+| `<leader>a?` | Which agent is active |
+
+Avante's own `<leader>a*` defaults are off (`auto_set_keymaps = false`): they
+used to overwrite `<leader>ar`, `<leader>af`, `<leader>as` and `<leader>ac`.
+`<leader>aX` uses `codex` from PATH, or the copy bundled inside codex-acp.
 
 Honest about the limits: the agent writes whole files at once, so the typing is
 a reconstruction between the known before and after, not a keystroke feed.

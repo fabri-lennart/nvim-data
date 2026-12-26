@@ -35,30 +35,13 @@ return {
 				{ "<leader>u", group = "Appearance", icon = "" },
 				{ "<leader>h", desc = "Search all keyboard shortcuts", icon = "" },
 
-				-- ---------- Pestañas (bufferline) ----------
-				-- Dos lineas, no trece. Los atajos <leader>2-9, 0, P, < y >
-				-- siguen funcionando: solo se ocultan del menu, que es donde
-				-- estorbaban. La linea del 1 los resume y :Tab cubre el resto.
-				{ "<leader>p", desc = "Tab: ir a la número…", icon = "󰎠" },
-				{ "<leader>1", desc = "Tab 1…9 directo  ·  Tab/Shift+Tab = sig/ant", icon = "󰓩" },
-				{ "<leader>2", hidden = true },
-				{ "<leader>3", hidden = true },
-				{ "<leader>4", hidden = true },
-				{ "<leader>5", hidden = true },
-				{ "<leader>6", hidden = true },
-				{ "<leader>7", hidden = true },
-				{ "<leader>8", hidden = true },
-				{ "<leader>9", hidden = true },
-				{ "<leader>0", hidden = true },
-				{ "<leader>P", hidden = true },
-				{ "<leader><", hidden = true },
-				{ "<leader>>", hidden = true },
+				-- Tabs: the fast path is still the Tab key (<Tab> next, <S-Tab>
+				-- previous, 3<Tab> go to tab 3). This group is the same set, but
+				-- visible in the menu for when the key slips your mind.
+				{ "<leader>p", group = "Tabs: l next, h previous, 1-9 go to N", icon = "" },
 
 				{ "<leader>uc", desc = "Choose color theme", icon = "" },
 				{ "<leader>ut", desc = "Toggle transparent background", icon = "" },
-				{ "<leader>ar", desc = "Reload file from disk (Claude edits)", icon = "" },
-				{ "<leader>ag", desc = "Ir al siguiente cambio del agente", icon = "" },
-				{ "<leader>af", desc = "Seguir ediciones del agente (auto-scroll)", icon = "" },
 
 				-- ---------- Debug: iconografía explícita para el popup ----------
 				{ "<leader>dt", desc = "Toggle breakpoint", icon = "" },
@@ -105,11 +88,22 @@ return {
 				{ "<leader>tt", desc = "Open floating terminal", icon = "" },
 
 				-- ---------- AI ----------
-				{ "<leader>aa", desc = "Claude Code (sidebar)", icon = "󰚩" },
-				{ "<leader>ax", desc = "Codex (sidebar)", icon = "󰚩" },
-				{ "<leader>at", desc = "Claude Code (terminal flotante)", icon = "" },
-				{ "<leader>av", desc = "Avante: toggle sidebar", icon = "󰚩" },
-				{ "<leader>a?", desc = "Avante: provider activo", icon = "󰚩" },
+				-- One key per agent: lowercase = chat sidebar, uppercase = terminal.
+				{ "<leader>ac", desc = "Claude Code: chat sidebar", icon = "󰚩" },
+				{ "<leader>ax", desc = "Codex: chat sidebar", icon = "󰚩" },
+				{ "<leader>aC", desc = "Claude Code: terminal", icon = "" },
+				{ "<leader>aX", desc = "Codex: terminal", icon = "" },
+				{ "<leader>av", desc = "Show or hide chat sidebar", icon = "󰚩" },
+				{ "<leader>am", desc = "Choose model for current agent", icon = "󰚩" },
+				{ "<leader>a?", desc = "Show active agent", icon = "󰚩" },
+				-- Following what the agent edits in your buffers
+				{ "<leader>ar", desc = "Reload file from disk (agent edits)", icon = "" },
+				{ "<leader>ag", desc = "Agent: go to next change", icon = "" },
+				{ "<leader>af", desc = "Agent: follow edits (auto-scroll)", icon = "" },
+				{ "<leader>ap", desc = "Agent: toggle typing replay", icon = "" },
+				{ "<leader>ao", desc = "Agent: toggle auto-open of edited files", icon = "" },
+				{ "<leader>as", desc = "Agent: channel status", icon = "" },
+				{ "<leader>au", desc = "Agent: use this Neovim", icon = "" },
 
 				-- ---------- Splits ----------
 				{ "<leader>sv", desc = "Split window vertically", icon = "" },

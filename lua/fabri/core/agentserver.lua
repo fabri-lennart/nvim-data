@@ -352,7 +352,7 @@ local group = vim.api.nvim_create_augroup("fabri_agentserver", { clear = true })
 -- se publique tambien al entrar en un buffer o en una tab, que es gratis.
 vim.api.nvim_create_autocmd({ "VimEnter", "FocusGained", "BufEnter", "TabEnter" }, {
   group = group,
-  desc = "Publicar la direccion RPC para que Claude Code sepa a quien hablar",
+  desc = "Publish the RPC address so Claude Code knows which Neovim to talk to",
   callback = publish,
 })
 
@@ -365,7 +365,7 @@ vim.api.nvim_create_autocmd({ "VimEnter", "FocusGained", "BufEnter", "TabEnter" 
 
 vim.api.nvim_create_autocmd("VimLeavePre", {
   group = group,
-  desc = "Limpiar el registro si esta instancia era la publicada",
+  desc = "Clear the registry if this instance was the published one",
   callback = function()
     local ok, lines = pcall(vim.fn.readfile, registry)
     if ok and lines and lines[1] == vim.v.servername then
@@ -386,25 +386,27 @@ vim.api.nvim_create_user_command("ClaudeAgentStatus", function()
       :format(enabled and "ON" or "OFF", vim.v.servername, published, registry),
     vim.log.levels.INFO
   )
-end, { desc = "Claude: ver el estado del canal con el agente" })
+end, { desc = "Claude: show the agent channel status" })
 
 vim.api.nvim_create_user_command("ClaudeAgentClaim", function()
   publish()
-  vim.notify("Claude escribira en ESTE Neovim: " .. vim.v.servername, vim.log.levels.INFO)
-end, { desc = "Claude: que el agente use esta instancia de Neovim" })
+  vim.notify("Claude will write to THIS Neovim: " .. vim.v.servername, vim.log.levels.INFO)
+end, { desc = "Claude: make the agent use this Neovim instance" })
 
 -- ------------------------------------------------------------- keymaps -----
 
-vim.keymap.set("n", "<leader>aa", function()
+-- <leader>ao / <leader>au: they used to be <leader>aa / <leader>ac, which
+-- collided with the Claude Code sidebar key in plugins/ai.lua.
+vim.keymap.set("n", "<leader>ao", function()
   enabled = not enabled
-  vim.notify("Apertura automatica del agente: " .. (enabled and "ON" or "OFF"), vim.log.levels.INFO)
-end, { noremap = true, silent = true, desc = "Agente: abrir archivos automaticamente" })
+  vim.notify("Agent auto-open files: " .. (enabled and "ON" or "OFF"), vim.log.levels.INFO)
+end, { noremap = true, silent = true, desc = "Agent: toggle auto-open of edited files" })
 
 vim.keymap.set("n", "<leader>as", "<cmd>ClaudeAgentStatus<cr>",
-  { noremap = true, silent = true, desc = "Agente: estado del canal" })
+  { noremap = true, silent = true, desc = "Agent: channel status" })
 
-vim.keymap.set("n", "<leader>ac", "<cmd>ClaudeAgentClaim<cr>",
-  { noremap = true, silent = true, desc = "Agente: usar este Neovim" })
+vim.keymap.set("n", "<leader>au", "<cmd>ClaudeAgentClaim<cr>",
+  { noremap = true, silent = true, desc = "Agent: use this Neovim" })
 
 M.registry = registry
 return M

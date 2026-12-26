@@ -33,7 +33,7 @@ vim.api.nvim_create_autocmd({
   "TermLeave",    -- vuelves de una terminal embebida
 }, {
   group = group,
-  desc = "Comprobar si el archivo cambio en disco",
+  desc = "Check whether the file changed on disk",
   callback = function()
     -- :checktime rompe la linea de comandos y la ventana de cmdline (q:)
     if vim.fn.mode():find("^c") or vim.fn.getcmdwintype() ~= "" then
@@ -54,7 +54,7 @@ vim.api.nvim_create_autocmd({
 -- la verdad, que hay un conflicto, no un falso "recargado".
 vim.api.nvim_create_autocmd("FileChangedShellPost", {
   group = group,
-  desc = "Avisar cuando el buffer se recarga solo o choca con tus cambios",
+  desc = "Notify when the buffer reloads or conflicts with your changes",
   callback = function(ev)
     local buf = ev.buf or 0
     local name = vim.fn.fnamemodify(ev.file or vim.api.nvim_buf_get_name(buf), ":t")
@@ -74,5 +74,5 @@ vim.api.nvim_create_autocmd("FileChangedShellPost", {
 -- eventos de foco o quieres confirmar que ves la ultima version.
 vim.keymap.set("n", "<leader>ar", function()
   vim.cmd("checktime")
-  vim.notify("Comprobado disco", vim.log.levels.INFO)
+  vim.notify("Checked disk", vim.log.levels.INFO)
 end, { noremap = true, silent = true, desc = "Reload file from disk (Claude edits)" })

@@ -138,43 +138,68 @@ return {
 				return { noremap = true, silent = true, desc = desc }
 			end
 
-			-- Moverse una pestaña adelante / atrás
-			map("n", "<Tab>", "<cmd>BufferLineCycleNext<cr>", opts("Next tab"))
+			-- =============================================================
+			-- Pestañas: TODO cuelga de la tecla Tab, y son tres cosas.
+			--
+			--   3 <Tab>      ir a la pestaña 3 (el numero que sale en la barra)
+			--   <Tab>        siguiente
+			--   <S-Tab>      anterior
+			--
+			-- El numero va ANTES de Tab a proposito. Colgarlo de <leader> era
+			-- un error: en normal mode un numero ya es el contador de Vim
+			-- (3j baja tres lineas), asi que Espacio+3 obligaba a pensar si se
+			-- mueve por lineas o por pestañas. Delante de Tab no hay duda,
+			-- porque es el mismo contador de siempre aplicado a esta tecla.
+			-- =============================================================
+			-- OJO: el comando :BufferLineGoToBuffer N indexa sobre
+			-- state.visible_components, o sea las pestañas que CABEN en pantalla
+			-- ahora mismo. El numero que se dibuja en cada pestaña es el ordinal,
+			-- que se calcula sobre la lista completa. En cuanto hay mas pestañas
+			-- que ancho, la barra scrollea y los dos numeros dejan de coincidir:
+			-- tecleabas 3 y caias en la 5. La API en Lua acepta un segundo
+			-- argumento `absolute`; con true usa la lista completa y entonces si
+			-- coincide con lo que ves. Por eso no usamos el comando.
+			local function go_to_tab(n)
+				require("bufferline").go_to(n, true)
+			end
+
+			map("n", "<Tab>", function()
+				local n = vim.v.count -- 0 cuando no se tecleo ningun numero
+				if n > 0 then go_to_tab(n) else vim.cmd("BufferLineCycleNext") end
+			end, opts("Next tab (or tab N with a count: 3<Tab>)"))
+
 			map("n", "<S-Tab>", "<cmd>BufferLineCyclePrev<cr>", opts("Previous tab"))
 
-			-- Salto directo a la pestaña N, el numero que sale en la barra.
-			-- Evita tener que encadenar <Tab> hasta llegar.
+			-- Lo mismo desde el menu de which-key (Espacio p), para cuando no te
+			-- acordas de la tecla o el terminal se come <S-Tab>:
+			--   <leader>pl / <leader>ph   siguiente / anterior
+			--   <leader>p1 .. <leader>p9  ir a la pestaña N
+			--   <leader>p0                ultima pestaña
+			map("n", "<leader>pl", "<cmd>BufferLineCycleNext<cr>", opts("Next tab"))
+			map("n", "<leader>ph", "<cmd>BufferLineCyclePrev<cr>", opts("Previous tab"))
 			for i = 1, 9 do
-				map("n", "<leader>" .. i, "<cmd>BufferLineGoToBuffer " .. i .. "<cr>",
-					opts("Go to tab " .. i))
+				map("n", "<leader>p" .. i, function()
+					go_to_tab(i)
+				end, opts("Go to tab " .. i))
 			end
-			-- -1 en bufferline significa "la ultima", sean las que sean.
-			map("n", "<leader>0", "<cmd>BufferLineGoToBuffer -1<cr>", opts("Go to last tab"))
+			map("n", "<leader>p0", function()
+				go_to_tab(-1)
+			end, opts("Go to last tab"))
 
-			-- Un unico comando para el numero, en vez de nueve entradas en el
-			-- menu de which-key:  :Tab 7  salta a la 7, y  :Tab  a secas lo
-			-- pregunta. Acepta tambien -1 para la ultima.
+			-- Lo mismo desde la linea de comandos:  :Tab 7  ,  :Tab -1  (ultima)
+			-- o  :Tab  a secas, que pregunta el numero.
 			vim.api.nvim_create_user_command("Tab", function(o)
 				local n = tonumber(o.args)
 				if not n then
-					local answer = vim.fn.input("Ir a la tab numero: ")
+					local answer = vim.fn.input("Go to tab number: ")
 					vim.cmd("redraw")
 					n = tonumber(answer)
 					if not n then
-						return vim.notify("Tab: hace falta un numero", vim.log.levels.WARN)
+						return vim.notify("Tab: a number is required", vim.log.levels.WARN)
 					end
 				end
-				vim.cmd("BufferLineGoToBuffer " .. n)
-			end, { nargs = "?", desc = "Ir a la pestaña N de la barra" })
-
-			map("n", "<leader>p", "<cmd>Tab<cr>", opts("Go to tab by number"))
-
-			-- Cuando hay mas de 9: marca cada pestaña con una letra y saltas a ella.
-			map("n", "<leader>P", "<cmd>BufferLinePick<cr>", opts("Pick a tab by letter"))
-
-			-- Reordenar la pestaña actual dentro de la barra.
-			map("n", "<leader>>", "<cmd>BufferLineMoveNext<cr>", opts("Move tab right"))
-			map("n", "<leader><", "<cmd>BufferLineMovePrev<cr>", opts("Move tab left"))
+				go_to_tab(n)
+			end, { nargs = "?", desc = "Go to tab N in the bufferline" })
 
 			map("n", "<leader>x", "<cmd>bdelete<cr>", opts("Close tab"))
 			map("n", "<leader>X", "<cmd>bdelete!<cr>", opts("Close tab (discard changes)"))
